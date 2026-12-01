@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { AgentsPanel } from "@/components/agents-panel";
+import { AgentsPanel } from "@/components/agents/agents-panel";
+import { AppShell } from "@/components/layout/app-shell";
 import { apiClient, type Agent, type AgentPage } from "@/lib/api-server";
 
 export const dynamic = "force-dynamic";

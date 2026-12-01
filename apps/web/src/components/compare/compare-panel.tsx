@@ -6,10 +6,13 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import type { Agent, LeaderboardItem, Suite } from "@/lib/api-server";
-import type { CompareChartData } from "@/components/compare-charts";
+import type { CompareChartData } from "@/components/compare/compare-charts";
 
 const CompareCharts = dynamic(
-  () => import("@/components/compare-charts").then((module) => module.CompareCharts),
+  () =>
+    import("@/components/compare/compare-charts").then(
+      (module) => module.CompareCharts,
+    ),
   { ssr: false, loading: () => <div className="empty-state">Loading charts…</div> },
 );
 

@@ -3,7 +3,7 @@
 import { ChevronDown, ChevronRight, CircleAlert } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { StepPayloadDetail } from "@/components/step-payload-detail";
+import { StepPayloadDetail } from "@/components/run/step-payload-detail";
 import type { StepSummary } from "@/lib/api-server";
 import { formatUtcTime } from "@/lib/utils";
 

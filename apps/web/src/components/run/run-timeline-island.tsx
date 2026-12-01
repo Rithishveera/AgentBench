@@ -4,7 +4,10 @@ import dynamic from "next/dynamic";
 import type { CursorPage, FaultRecord, RunRecord, StepSummary } from "@/lib/api-server";
 
 const RunInspector = dynamic(
-  () => import("@/components/run-inspector").then((module) => module.RunInspector),
+  () =>
+    import("@/components/run/run-inspector").then(
+      (module) => module.RunInspector,
+    ),
   { ssr: false, loading: () => <div className="surface empty-state">Preparing the interactive timeline…</div> },
 );
 

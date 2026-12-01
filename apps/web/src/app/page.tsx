@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { Leaderboard } from "@/components/leaderboard";
+import { AppShell } from "@/components/layout/app-shell";
+import { Leaderboard } from "@/components/leaderboard/leaderboard";
 import { apiClient, type Agent, type LeaderboardItem } from "@/lib/api-server";
 
 export const dynamic = "force-dynamic";

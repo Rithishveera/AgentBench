@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { BenchmarkMonitor } from "@/components/benchmark-monitor";
+import { BenchmarkMonitor } from "@/components/benchmark/benchmark-monitor";
+import { AppShell } from "@/components/layout/app-shell";
 import { allAgents, apiClient, type Agent, type Benchmark, type BenchmarkRun } from "@/lib/api-server";
 
 export const dynamic = "force-dynamic";

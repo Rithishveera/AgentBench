@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircle, LoaderCircle } from "lucide-react";
-import { PayloadView } from "@/components/payload-view";
+import { PayloadView } from "@/components/run/payload-view";
 import type { StepDetail, StepSummary } from "@/lib/api-server";
 
 function hasValue(value: unknown): boolean {

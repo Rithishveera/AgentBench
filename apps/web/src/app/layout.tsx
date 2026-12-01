@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Providers } from "@/components/providers";
+import { Providers } from "@/components/layout/providers";
 import { bricolage, spaceMono } from "@/lib/fonts";
 import "./globals.css";
 

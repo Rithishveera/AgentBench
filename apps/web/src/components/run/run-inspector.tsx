@@ -6,8 +6,8 @@ import { AlertTriangle, ArrowDownToLine, Filter, RotateCw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { RunStepCard } from "@/components/run-step-card";
-import { TimeRuler } from "@/components/time-ruler";
+import { RunStepCard } from "@/components/run/run-step-card";
+import { TimeRuler } from "@/components/run/time-ruler";
 import { formatUtcTime } from "@/lib/utils";
 import type { CursorPage, FaultRecord, RunRecord, StepSummary } from "@/lib/api-server";
 

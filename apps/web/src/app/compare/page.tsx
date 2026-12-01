@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/app-shell";
-import { ComparePanel } from "@/components/compare-panel";
+import { ComparePanel } from "@/components/compare/compare-panel";
+import { AppShell } from "@/components/layout/app-shell";
 import { allAgents, apiClient, type Agent, type Suite } from "@/lib/api-server";
 
 export const dynamic = "force-dynamic";

@@ -1,7 +1,7 @@
-import { AppShell } from "@/components/app-shell";
-import { RunHeader } from "@/components/run-header";
-import { RunTimelineIsland } from "@/components/run-timeline-island";
-import { RunVerdictPanel } from "@/components/run-verdict-panel";
+import { AppShell } from "@/components/layout/app-shell";
+import { RunHeader } from "@/components/run/run-header";
+import { RunTimelineIsland } from "@/components/run/run-timeline-island";
+import { RunVerdictPanel } from "@/components/run/run-verdict-panel";
 import { allAgents, apiClient, type Agent, type CursorPage, type FaultRecord, type RunRecord, type StepSummary } from "@/lib/api-server";
 
 export const dynamic = "force-dynamic";
