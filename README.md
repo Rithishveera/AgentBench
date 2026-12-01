@@ -28,66 +28,110 @@ agentbench/
 
 ## Quick start: local demo
 
-Requirements: Docker Compose v2 and GNU Make. The demo does not need `.env`, an
-LLM key, or an agent service. From the repository root:
+Requirements: Docker Desktop (or another Docker Engine) with Compose v2. The
+demo does not need `.env`, an LLM key, Python, Node.js, or an agent service.
+From PowerShell in the repository root, run:
 
-```sh
-make demo
+```powershell
+docker compose -f docker/docker-compose.demo.yml up -d --build --wait
+docker compose -f docker/docker-compose.demo.yml exec -T api alembic -c backend/alembic.ini upgrade head
+docker compose -f docker/docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The dashboard shows four
-fictional agents and a paired coding benchmark. Costs, outcomes, and timelines
-are deterministic **synthetic demo data**; the demo neither calls an LLM nor
-executes new benchmark jobs. Its credentials are fixed, local-only, and its
-ports bind to loopback. `make demo` is idempotent.
+Open [http://localhost:3000](http://localhost:3000). The API health check is at
+[http://localhost:8000/health](http://localhost:8000/health). The dashboard
+shows four fictional agents and a paired coding benchmark. Costs, outcomes,
+and timelines are deterministic **synthetic demo data**; the demo neither calls
+an LLM nor executes new benchmark jobs. Its credentials are fixed, local-only,
+and its ports bind to loopback. The seed command is idempotent. If you have GNU
+Make installed, `make demo` runs the same startup steps.
+
+Check services and logs in PowerShell:
+
+```powershell
+docker compose -f docker/docker-compose.demo.yml ps
+docker compose -f docker/docker-compose.demo.yml logs -f
+```
 
 Stop the demo while keeping its database:
 
-```sh
+```powershell
 docker compose -f docker/docker-compose.demo.yml down
 ```
 
 To delete the demo database volume as well:
 
-```sh
+```powershell
 docker compose -f docker/docker-compose.demo.yml down -v
 ```
 
 ## Configure and run real benchmarks
 
-`.env.example` is the tracked template; `.env` is intentionally ignored by Git
-because it contains secrets. Create a local copy and edit it:
+The local demo above is the recommended first run. For real agent/model runs,
+`.env.example` is the tracked template and `.env` is a private local file
+intentionally ignored by Git. Create it only if it does not already exist, so
+you do not overwrite local credentials:
 
-```sh
-# macOS / Linux / Git Bash
-cp .env.example .env
-
-# PowerShell
-Copy-Item .env.example .env
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
 ```
 
-Set unique local database/Redis passwords, `API_KEY`, and a Fernet
-`ENCRYPTION_KEY`. Generate a Fernet key in the project Python environment:
+### Values you need
 
-```sh
-uv run --package agentbench-api python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+| Variable(s) | Required for | Where the value comes from |
+| --- | --- | --- |
+| `POSTGRES_USER`, `POSTGRES_DB` | Full local stack | Keep the local defaults unless you need different names. |
+| `POSTGRES_PASSWORD`, `REDIS_PASSWORD` | Full local stack | Generate separate random local passwords. Use URL-safe characters because these are also placed in connection URLs. |
+| `API_KEY` | Full local stack | Generate a random secret; the web server uses it to authenticate to the API. |
+| `ENCRYPTION_KEY` | Full local stack | Generate a Fernet key using the command below. |
+| `LITELLM_MASTER_KEY` | Full Compose file; used by worker/model stack | Generate a random secret for the local LiteLLM gateway. |
+| `OPENAI_API_KEY` | Full Compose file; required for real model calls | Obtain an API key from your model provider. This is the only value that must come from an external provider. |
+| `PLAIN_CODER_SECRET` | Full Compose file; sample-agent profile | Generate a random local agent secret. |
+| `POSTGRES_PORT`, `REDIS_PORT`, `API_PORT`, `WEB_PORT` | Optional | Keep defaults or change them if those ports are already occupied. |
+| `LITELLM_MODEL`, `LITELLM_UPSTREAM_MODEL` | Optional | Keep defaults or choose a LiteLLM alias and provider model you can access. |
+
+Generate random URL-safe local secrets (run once per secret) and a Fernet key:
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+python -c "import base64, secrets; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"
 ```
 
-Keep the passwords in `DATABASE_URL` and `REDIS_URL` aligned with
-`POSTGRES_PASSWORD` and `REDIS_PASSWORD`. For the full worker stack, also set
-`LITELLM_MASTER_KEY`, `OPENAI_API_KEY`, and `PLAIN_CODER_SECRET`; the provider
-key is required to make real model calls. Never reuse demo credentials.
+Use the first command for `API_KEY`, both passwords, `LITELLM_MASTER_KEY`
+(prefix its value with `sk-`), and `PLAIN_CODER_SECRET`. Use the second command
+for `ENCRYPTION_KEY`. Enter your provider key for `OPENAI_API_KEY`. Keep
+`DATABASE_URL` and `REDIS_URL` passwords aligned if you run the API directly on
+your host; Compose constructs its own container connection URLs. Leave
+`TEST_DATABASE_URL` unset unless you have created a separate disposable test
+database. Do not expose local credentials or the Docker socket to the network.
 
-Start the platform, worker, and example agent:
+Start the full local stack from PowerShell:
 
-```sh
+```powershell
 docker compose --env-file .env -f docker/docker-compose.yml --profile worker --profile agents up -d --build --wait
 ```
 
-Then open [http://localhost:3000](http://localhost:3000), register an externally
-reachable agent URL, and create a benchmark. The worker and validation sandbox
-require Docker and the configured Docker socket proxy. Review
-[docs/networking.md](docs/networking.md) before exposing any service.
+Open [http://localhost:3000](http://localhost:3000). The API and web UI are
+published only on loopback. Real runs additionally require an agent HTTP
+service reachable by the platform and a valid provider key. The worker and
+validation sandbox use the Docker socket proxy; review
+[docs/networking.md](docs/networking.md) before changing network exposure.
+Stop the full stack with:
+
+```powershell
+docker compose --env-file .env -f docker/docker-compose.yml down
+```
+
+### Host-only and test settings
+
+`DATABASE_URL` and `REDIS_URL` are for running the API process directly on your
+host; they must use `localhost` and the published ports. `DB_POOL_SIZE`,
+`DB_MAX_OVERFLOW`, `ALLOWED_AGENT_HOSTS`, `CORS_ORIGINS`, and `SUITES_DIR` tune
+that host-run API. They are not needed for the Docker Compose startup above.
+`TEST_DATABASE_URL` is only for integration tests and must point to a dedicated
+disposable database. Do not set `DOCKER_HOST` on your host: the worker image is
+configured to use the restricted Docker socket proxy.
 
 ## Development
 
