@@ -199,6 +199,7 @@ async def finalize_benchmark(
         await session.commit()
         if redis_client is not None and benchmark.status == "completed":
             from agentbench_api.ws.hub import publish as hub_publish
+
             await hub_publish(
                 redis_client,
                 benchmark_id,

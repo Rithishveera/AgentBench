@@ -1,4 +1,4 @@
-﻿.PHONY: up down check test fmt sandbox-image qa-tasks migrate check-agent-network gen-types
+.PHONY: up down check test fmt sandbox-image qa-tasks migrate check-agent-network gen-types demo
 
 up:
 	docker compose up -d --wait
@@ -38,3 +38,9 @@ migrate:
 
 check-agent-network:
 	docker compose --profile network-check run --rm --build plain-coder-network-check
+
+demo:
+	docker compose -f docker-compose.demo.yml up -d --build --wait
+	docker compose -f docker-compose.demo.yml exec -T api alembic upgrade head
+	docker compose -f docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
+	@echo "AgentBench demo ready at http://localhost:3000"

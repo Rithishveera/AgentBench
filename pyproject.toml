@@ -49,6 +49,7 @@ asyncio_mode = "auto"
 addopts = "--import-mode=importlib"
 testpaths = ["apps/api/tests", "packages/agent-sdk/tests", "packages/task-spec/tests"]
 pythonpath = [
+    ".",
     "apps/api/src",
     "packages/agent-sdk/src",
     "packages/task-spec/src",

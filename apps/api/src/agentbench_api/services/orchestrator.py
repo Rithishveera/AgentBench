@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID, uuid4, uuid5
 
 from agentbench_tasks.loader import Suite, task_digest
 from pydantic import BaseModel, ConfigDict, Field
@@ -39,6 +39,8 @@ async def create_benchmark(
     paired: bool = False,
     seed: int | None = None,
     suites: dict[str, Suite] | None = None,
+    benchmark_id: UUID | None = None,
+    is_demo: bool = False,
 ) -> Benchmark:
     """Validate suite and agent configuration and enqueue a benchmark."""
     if not agent_ids:
@@ -77,12 +79,13 @@ async def create_benchmark(
         raise ValueError(f"unknown agents: {', '.join(missing)}")
 
     benchmark = Benchmark(
-        id=uuid4(),
+        id=benchmark_id or uuid4(),
         suite_id=suite_id,
         agent_ids=list(agent_ids),
         repetitions=repetitions,
         fault_flags=fault_flags or {},
         paired=paired,
+        is_demo=is_demo,
         status="queued",
         seed=seed if seed is not None else random.randrange(0, 2**63),
     )
@@ -104,8 +107,17 @@ async def create_benchmark(
                     ]
 
                 for fault_mode, fault_plan in variants:
+                    run_id = (
+                        uuid5(
+                            benchmark.id,
+                            f"{agent_id}:{task.id}:{attempt_no}:{fault_mode}",
+                        )
+                        if is_demo
+                        else uuid4()
+                    )
                     session.add(
                         Run(
+                            id=run_id,
                             benchmark_id=benchmark.id,
                             agent_id=agent_id,
                             task_id=task.id,
@@ -113,6 +125,7 @@ async def create_benchmark(
                             attempt_no=attempt_no,
                             status="queued",
                             fault_mode=fault_mode,
+                            is_demo=is_demo,
                             fault_plan=fault_plan,
                         )
                     )

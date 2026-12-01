@@ -121,6 +121,7 @@ async def complete_run(
     # Publish the status transition to the benchmark hub.
     if body.status != "success":
         from agentbench_api.ws.hub import publish as hub_publish
+
         await hub_publish(
             request.app.state.redis,
             run.benchmark_id,

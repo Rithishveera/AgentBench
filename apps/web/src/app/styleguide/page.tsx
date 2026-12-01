@@ -9,10 +9,7 @@ import { VinylSpinner } from "@/components/ui/vinyl-spinner";
 import { Wordmark } from "@/components/ui/wordmark";
 import { STATUS_MAP } from "@/lib/status";
 
-// Dev-only: returns 404 in production builds
-if (process.env.NODE_ENV === "production") {
-  notFound();
-}
+export const dynamic = "force-dynamic";
 
 const PALETTE = [
   { name: "--color-ink",        hex: "#1A1A1A", label: "Ink",        bg: "bg-ink",        text: "text-paper" },
@@ -45,6 +42,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function StyleguidePage() {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
   return (
     <div className="content py-10">
       <div className="mb-10">

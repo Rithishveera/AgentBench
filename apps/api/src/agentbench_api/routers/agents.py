@@ -43,6 +43,7 @@ def _agent_public(agent: Agent) -> dict[str, object]:
         "category": agent.category,
         "framework_tag": agent.framework_tag,
         "max_concurrency": agent.max_concurrency,
+        "is_demo": agent.is_demo,
         "created_at": agent.created_at,
         "last_health_check_at": agent.last_health_check_at,
     }

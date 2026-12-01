@@ -152,6 +152,7 @@ export function Leaderboard({
                     <tr key={row.agent_id}>
                       <td>
                         <span className="metric-main">{agentNames.get(row.agent_id) ?? `Agent ${row.agent_id.slice(0, 8)}`}</span>
+                        {row.is_demo ? <Badge tone="info" className="ml-2">Demo data</Badge> : null}
                         <span className="metric-sub">{row.agent_id.slice(0, 13)} · {new Date(row.created_at).toLocaleDateString()}</span>
                       </td>
                       <td>

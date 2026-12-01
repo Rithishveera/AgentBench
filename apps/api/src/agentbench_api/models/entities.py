@@ -52,6 +52,9 @@ class Agent(Base):
     max_concurrency: Mapped[int] = mapped_column(
         SmallInteger, nullable=False, default=2, server_default="2"
     )
+    is_demo: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
     last_health_check_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True)
     )
@@ -105,6 +108,9 @@ class Benchmark(Base):
         String(24), nullable=False, default="queued", server_default="queued"
     )
     paired: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
+    is_demo: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default="false"
     )
     summary: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
@@ -169,6 +175,9 @@ class Run(Base):
     status: Mapped[str] = mapped_column(
         String(24), nullable=False, default="queued", server_default="queued"
     )
+    is_demo: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
     fault_mode: Mapped[str] = mapped_column(
         String(12), nullable=False, default="none", server_default="none"
     )
@@ -232,6 +241,9 @@ class FaultEvent(Base):
     fault_type: Mapped[str] = mapped_column(String(32), nullable=False)
     ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     agent_reaction: Mapped[str | None] = mapped_column(String(32))
+    is_demo: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
     detail: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
 
 
@@ -258,4 +270,7 @@ class Step(Base):
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     truncated: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    is_demo: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
     )

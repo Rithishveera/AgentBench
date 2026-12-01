@@ -87,13 +87,14 @@ async def leaderboard(
             Benchmark.created_at,
             Benchmark.suite_id,
             Benchmark.summary,
+            Benchmark.is_demo,
         )
         .where(Benchmark.status == "completed")
         .order_by(Benchmark.created_at.desc())
     )
     benchmarks = (await session.execute(statement)).all()
     latest_by_agent: dict[str, dict[str, object]] = {}
-    for benchmark_id, created_at, suite_id, summary in benchmarks:
+    for benchmark_id, created_at, suite_id, summary, is_demo in benchmarks:
         benchmark_id = cast(UUID, benchmark_id)
         created_at = cast(datetime, created_at)
         suite_id = cast(str, suite_id)
@@ -113,6 +114,7 @@ async def leaderboard(
                     "ci": (agent_summary or {}).get("ci", [0.0, 0.0]),
                     "n": (agent_summary or {}).get("n", 0),
                     "summary": agent_summary,
+                    "is_demo": is_demo,
                 }
     items = sorted(
         latest_by_agent.values(),

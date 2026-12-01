@@ -55,6 +55,7 @@ async def test_leaderboard_uses_one_query_and_selects_latest_agent_result() -> N
                     "category": "coding",
                     "agents": {agent_id: {"success_rate": 0.8, "n": 10}},
                 },
+                True,
             ),
             (
                 uuid4(),
@@ -64,12 +65,14 @@ async def test_leaderboard_uses_one_query_and_selects_latest_agent_result() -> N
                     "category": "coding",
                     "agents": {agent_id: {"success_rate": 0.4, "n": 10}},
                 },
+                False,
             ),
             (
                 uuid4(),
                 now + timedelta(days=1),
                 "coding",
                 {"agents": {str(uuid4()): {"success_rate": 1.0, "n": 1}}},
+                False,
             ),
         ]
     )
@@ -81,6 +84,7 @@ async def test_leaderboard_uses_one_query_and_selects_latest_agent_result() -> N
     assert len(payload["items"]) == 1
     assert payload["items"][0]["agent_id"] == agent_id
     assert payload["items"][0]["success_rate"] == 0.8
+    assert payload["items"][0]["is_demo"] is True
 
 
 @pytest.mark.asyncio

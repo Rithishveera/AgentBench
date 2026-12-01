@@ -97,6 +97,8 @@ async def bulk_insert_steps(
     session: AsyncSession,
     run_id: UUID,
     events: list[StepEvent],
+    *,
+    is_demo: bool = False,
 ) -> int:
     if not events:
         return 0
@@ -112,6 +114,7 @@ async def bulk_insert_steps(
             "ok": event.ok,
             "payload": event.payload,
             "truncated": event.truncated,
+            "is_demo": is_demo,
         }
         for event in events
     ]

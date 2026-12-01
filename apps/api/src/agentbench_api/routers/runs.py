@@ -31,6 +31,7 @@ async def get_run(run_id: UUID, session: Session, _: ApiKey) -> dict[str, object
         "task_digest": run.task_digest,
         "attempt_no": run.attempt_no,
         "status": run.status,
+        "is_demo": run.is_demo,
         "artifact": run.artifact,
         "verdict": run.verdict,
         "failure_cause": run.failure_cause,

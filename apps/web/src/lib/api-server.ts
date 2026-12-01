@@ -41,6 +41,7 @@ export type Agent = {
   category: string;
   framework_tag: string | null;
   max_concurrency: number;
+  is_demo: boolean;
   created_at: string;
   last_health_check_at: string | null;
 };
@@ -62,6 +63,7 @@ export type LeaderboardItem = {
   ci: [number, number];
   n: number;
   summary: Record<string, unknown>;
+  is_demo: boolean;
 };
 export type Benchmark = {
   id: string;
@@ -73,6 +75,7 @@ export type Benchmark = {
   seed: number;
   created_at: string;
   finished_at: string | null;
+  is_demo: boolean;
 };
 export type BenchmarkRun = {
   id: string;
@@ -87,6 +90,7 @@ export type BenchmarkRun = {
   cost_usd: number | string;
   started_at: string | null;
   finished_at: string | null;
+  is_demo: boolean;
 };
 
 export type RunVerdict = {
@@ -114,6 +118,7 @@ export type RunRecord = {
   error: string | null;
   started_at: string | null;
   finished_at: string | null;
+  is_demo: boolean;
 };
 export type StepSummary = {
   seq: number;

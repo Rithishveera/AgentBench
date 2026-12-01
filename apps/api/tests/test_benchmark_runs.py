@@ -45,6 +45,7 @@ def _run_row(run_id: object) -> tuple[object, ...]:
         Decimal("0.04"),
         None,
         None,
+        False,
     )
 
 
@@ -58,6 +59,7 @@ async def test_list_benchmark_runs_paginates_without_artifacts() -> None:
     assert len(page["items"]) == 1  # type: ignore[arg-type]
     assert page["next_cursor"] == str(first_id)
     assert "artifact" not in page["items"][0]  # type: ignore[index]
+    assert page["items"][0]["is_demo"] is False  # type: ignore[index]
 
 
 @pytest.mark.asyncio

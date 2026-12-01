@@ -35,6 +35,7 @@ async def get_benchmark(
         "suite_id": benchmark.suite_id,
         "repetitions": benchmark.repetitions,
         "agent_ids": benchmark.agent_ids,
+        "is_demo": benchmark.is_demo,
         "summary": benchmark.summary,
         "seed": benchmark.seed,
         "created_at": benchmark.created_at,
@@ -66,6 +67,7 @@ async def list_benchmark_runs(
             Run.cost_usd,
             Run.started_at,
             Run.finished_at,
+            Run.is_demo,
         )
         .where(Run.benchmark_id == benchmark_id)
         .order_by(Run.id)
@@ -89,6 +91,7 @@ async def list_benchmark_runs(
         "cost_usd",
         "started_at",
         "finished_at",
+        "is_demo",
     )
     return {
         "items": [dict(zip(fields, row, strict=True)) for row in page],
