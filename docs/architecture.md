@@ -18,6 +18,19 @@
 - Aggregates are computed at benchmark finalization and stored in
   `benchmark.summary`; read endpoints use those summaries.
 
+## Repository layout
+
+- `apps/api/src/agentbench_api/core/` contains configuration, crypto, logging,
+  and API dependencies; `db/` contains sessions, repositories, and ORM models.
+- `apps/api/src/agentbench_api/services/` groups execution, orchestration,
+  scoring, LLM/fault, and demo functionality by responsibility.
+- `apps/api/alembic.ini` and `apps/api/migrations/` own API schema migrations.
+  API tests are grouped under `apps/api/tests/` by domain.
+- `apps/web/src/app/` contains routes; `apps/web/src/components/` groups UI
+  components into layout, leaderboard, agents, benchmark, run, compare, and UI.
+- `agents/plain-coder/tools/` contains tools shipped with the example agent.
+- `docs/design/web-design-system/` keeps the design-system migration records.
+
 ## Request and callback boundaries
 
 The platform signs outbound run requests with an agent-specific HMAC secret.

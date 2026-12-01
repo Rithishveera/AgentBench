@@ -231,7 +231,7 @@ services:
     build:
       context: .
       dockerfile: agents/plain-coder/Dockerfile
-    command: ["python", "agents/plain-coder/network_probe.py"]
+    command: ["python", "agents/plain-coder/tools/network_probe.py"]
     environment:
       LITELLM_HEALTH_URL: http://litellm:4000/health/readiness
       INTERNAL_HEALTH_URL: http://agent-ingress:8080/internal/health

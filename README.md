@@ -7,6 +7,16 @@ Compare success rate, pass^k, cost, latency, and resilience under injected fault
 Benchmarks keep task digests and confidence intervals alongside their results.
 Start with a seeded local demo, or connect your own agents and model gateway.
 
+## Repository structure
+
+- `apps/`: FastAPI platform and Next.js dashboard.
+- `packages/`: shared Python SDK and task-spec packages.
+- `infra/`: Docker images and service configuration.
+- `agents/`: example external HTTP agents and agent tools.
+- `scripts/`: local seed and WebSocket load-test entry points.
+- `docs/`: architecture, metrics, adapter, task-authoring, and design references.
+- `suites/`: versioned task fixtures, hidden tests, and reference patches.
+
 ## Try the demo
 
 Requirements: Docker Compose v2 and `make`. No external LLM key or running agent
