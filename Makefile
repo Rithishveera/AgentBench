@@ -1,10 +1,10 @@
 .PHONY: up down check test fmt sandbox-image qa-tasks migrate check-agent-network gen-types demo
 
 up:
-	docker compose -f docker/docker-compose.yml up -d --wait
+	docker compose --env-file .env -f docker/docker-compose.yml up -d --wait
 
 down:
-	docker compose -f docker/docker-compose.yml down
+	docker compose --env-file .env -f docker/docker-compose.yml down
 
 check:
 	uv run --all-packages ruff check .
@@ -31,13 +31,13 @@ sandbox-image:
 	docker build --target sandbox -f simulation/sandbox/sandbox.Dockerfile -t agentbench/sandbox:py312 .
 
 qa-tasks:
-	docker compose -f docker/docker-compose.yml --profile qa run --rm --build qa-runner
+	docker compose --env-file .env -f docker/docker-compose.yml --profile qa run --rm --build qa-runner
 
 migrate:
 	uv run --package agentbench-api alembic -c backend/alembic.ini upgrade head
 
 check-agent-network:
-	docker compose -f docker/docker-compose.yml --profile network-check run --rm --build plain-coder-network-check
+	docker compose --env-file .env -f docker/docker-compose.yml --profile network-check run --rm --build plain-coder-network-check
 
 demo:
 	docker compose -f docker/docker-compose.demo.yml up -d --build --wait
