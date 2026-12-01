@@ -20,9 +20,9 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from agentbench_api.config import Settings
-from agentbench_api.db import create_engine
-from agentbench_api.repositories import upsert_tasks
+from agentbench_api.core.config import Settings
+from agentbench_api.db.repositories import upsert_tasks
+from agentbench_api.db.session import create_engine
 from agentbench_api.routers.agents import router as agents_router
 from agentbench_api.routers.benchmarks import router as benchmarks_router
 from agentbench_api.routers.internal import router as internal_router

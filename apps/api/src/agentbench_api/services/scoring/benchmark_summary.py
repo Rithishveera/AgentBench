@@ -11,9 +11,9 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from agentbench_api.db import get_session_factory
-from agentbench_api.models import Benchmark, Run
-from agentbench_api.services.scorer import pass_at_k, summarize_runs
+from agentbench_api.db.models import Benchmark, Run
+from agentbench_api.db.session import get_session_factory
+from agentbench_api.services.scoring.scorer import pass_at_k, summarize_runs
 
 
 async def finalize_benchmark(

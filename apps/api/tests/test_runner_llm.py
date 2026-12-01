@@ -5,8 +5,8 @@ from uuid import uuid4
 
 import pytest
 import respx
-from agentbench_api.config import Settings
-from agentbench_api.services import runner
+from agentbench_api.core.config import Settings
+from agentbench_api.services.orchestration import runner
 from agentbench_sdk.schemas import CallbackConfig, RunLimits, RunRequest, RunTask
 from cryptography.fernet import Fernet
 from httpx import Response

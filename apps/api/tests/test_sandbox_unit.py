@@ -9,7 +9,7 @@ from typing import Any
 
 import docker
 import pytest
-from agentbench_api.services.sandbox import DockerSandbox, InfraError, Limits
+from agentbench_api.services.execution.sandbox import DockerSandbox, InfraError, Limits
 from agentbench_tasks.schema import TaskLimits
 from pydantic import ValidationError
 

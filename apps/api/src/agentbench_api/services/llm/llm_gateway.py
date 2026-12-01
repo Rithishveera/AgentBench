@@ -11,9 +11,9 @@ from uuid import UUID
 import httpx
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from agentbench_api.config import Settings
-from agentbench_api.db import get_session_factory
-from agentbench_api.models import Run
+from agentbench_api.core.config import Settings
+from agentbench_api.db.models import Run
+from agentbench_api.db.session import get_session_factory
 
 
 class LiteLLMGatewayError(RuntimeError):

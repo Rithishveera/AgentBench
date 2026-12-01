@@ -6,7 +6,7 @@ from typing import Any
 from uuid import uuid4
 
 import pytest
-from agentbench_api.services.benchmark_summary import finalize_benchmark
+from agentbench_api.services.scoring.benchmark_summary import finalize_benchmark
 
 
 class _Result:

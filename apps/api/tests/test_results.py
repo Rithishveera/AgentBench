@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
-from agentbench_api.models import Benchmark
+from agentbench_api.db.models import Benchmark
 from agentbench_api.routers.results import compare_benchmarks, leaderboard
 from fastapi import HTTPException, Request
 

@@ -14,7 +14,7 @@ from agentbench_tasks.schema import Task
 from pydantic import AnyHttpUrl
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.models import Run, TaskRecord
+from agentbench_api.db.models import Run, TaskRecord
 
 
 async def _task_model(task_record: TaskRecord) -> Task:

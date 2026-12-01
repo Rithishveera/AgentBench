@@ -10,9 +10,9 @@ from fastapi import APIRouter, Body, Depends, HTTPException, Request, Response
 from sqlalchemy import func, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.deps import get_session
-from agentbench_api.models import Run
-from agentbench_api.repositories import bulk_insert_steps, mark_run_terminal
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import Run
+from agentbench_api.db.repositories import bulk_insert_steps, mark_run_terminal
 from agentbench_api.security.auth import require_run_token
 from agentbench_api.security.redact import redact_payload
 

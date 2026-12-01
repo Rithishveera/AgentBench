@@ -10,9 +10,9 @@ from typing import Any
 
 import pytest
 import yaml
-from agentbench_api.crypto import decrypt_agent_secret, encrypt_agent_secret
-from agentbench_api.models import Agent, Benchmark, Run, Step, TaskRecord
-from agentbench_api.repositories import (
+from agentbench_api.core.crypto import decrypt_agent_secret, encrypt_agent_secret
+from agentbench_api.db.models import Agent, Benchmark, Run, Step, TaskRecord
+from agentbench_api.db.repositories import (
     bulk_insert_steps,
     claim_run,
     mark_run_terminal,

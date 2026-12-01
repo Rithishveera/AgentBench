@@ -14,7 +14,7 @@ load_dotenv()
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-from agentbench_api.models import Base  # noqa: E402
+from agentbench_api.db.models import Base  # noqa: E402
 
 target_metadata = Base.metadata
 configured_url = config.get_main_option("sqlalchemy.url", "")

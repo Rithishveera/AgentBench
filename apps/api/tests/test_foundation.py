@@ -4,8 +4,8 @@ import json
 
 import pytest
 import structlog
-from agentbench_api.config import Settings
-from agentbench_api.logging import configure_logging
+from agentbench_api.core.config import Settings
+from agentbench_api.core.logging import configure_logging
 
 
 def test_settings_error_lists_all_missing_secrets(

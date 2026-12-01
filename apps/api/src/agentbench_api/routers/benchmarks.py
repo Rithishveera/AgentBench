@@ -10,10 +10,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.deps import get_session
-from agentbench_api.models import Benchmark, Run
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import Benchmark, Run
 from agentbench_api.security.auth import require_api_key
-from agentbench_api.services.orchestrator import BenchmarkRequest, create_benchmark
+from agentbench_api.services.orchestration.orchestrator import (
+    BenchmarkRequest,
+    create_benchmark,
+)
 
 router = APIRouter(prefix="/benchmarks", tags=["benchmarks"])
 ApiKey = Annotated[None, Depends(require_api_key)]

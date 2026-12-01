@@ -14,8 +14,8 @@ from fastapi.responses import JSONResponse, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.deps import get_session
-from agentbench_api.models import Benchmark
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import Benchmark
 from agentbench_api.security.auth import require_api_key
 
 router = APIRouter(prefix="/results", tags=["results"])

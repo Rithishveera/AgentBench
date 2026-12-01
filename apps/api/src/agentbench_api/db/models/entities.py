@@ -27,7 +27,7 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from agentbench_api.models.base import Base
+from agentbench_api.db.models.base import Base
 
 
 class Agent(Base):

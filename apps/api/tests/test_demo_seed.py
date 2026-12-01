@@ -4,7 +4,7 @@ import random
 from datetime import datetime
 from decimal import Decimal
 
-from agentbench_api.services.demo_seed import (
+from agentbench_api.services.demo.demo_seed import (
     DEMO_EPOCH,
     DEMO_SEED,
     PERSONAS,

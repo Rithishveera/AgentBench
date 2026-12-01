@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import yaml
-from agentbench_api.config import Settings
+from agentbench_api.core.config import Settings
 from agentbench_api.main import create_app
 from cryptography.fernet import Fernet
 from fastapi import FastAPI

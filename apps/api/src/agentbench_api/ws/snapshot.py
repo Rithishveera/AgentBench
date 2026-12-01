@@ -9,7 +9,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.models import Benchmark, Run
+from agentbench_api.db.models import Benchmark, Run
 
 
 async def build_snapshot(

@@ -12,8 +12,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.websockets import WebSocket, WebSocketDisconnect, WebSocketState
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.deps import get_session
-from agentbench_api.models import Benchmark
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import Benchmark
 from agentbench_api.security.auth import require_api_key
 from agentbench_api.ws.hub import registry
 from agentbench_api.ws.snapshot import build_snapshot

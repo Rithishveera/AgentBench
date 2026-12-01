@@ -1,7 +1,7 @@
 """SQLAlchemy model metadata and tables."""
 
-from agentbench_api.models.base import Base
-from agentbench_api.models.entities import (
+from agentbench_api.db.models.base import Base
+from agentbench_api.db.models.entities import (
     Agent,
     Benchmark,
     FaultEvent,

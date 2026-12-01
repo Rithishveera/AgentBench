@@ -8,9 +8,9 @@ from typing import Any
 from uuid import uuid4
 
 import pytest
-from agentbench_api.config import Settings
+from agentbench_api.core.config import Settings
+from agentbench_api.db.models import Benchmark
 from agentbench_api.main import create_app
-from agentbench_api.models import Benchmark
 from agentbench_api.ws.hub import HubRegistry, channel
 from agentbench_api.ws.snapshot import build_snapshot
 from agentbench_api.ws.tickets import consume_ticket, create_ticket

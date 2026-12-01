@@ -14,9 +14,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.crypto import encrypt_agent_secret
-from agentbench_api.deps import get_session
-from agentbench_api.models import Agent, Run
+from agentbench_api.core.crypto import encrypt_agent_secret
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import Agent, Run
 from agentbench_api.security.auth import require_api_key
 from agentbench_api.security.ssrf import create_pinned_transport, validate_agent_url
 

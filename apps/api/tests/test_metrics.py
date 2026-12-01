@@ -4,8 +4,8 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from agentbench_api.services.metrics import record_run_usage
-from agentbench_api.services.scorer import (
+from agentbench_api.services.scoring.metrics import record_run_usage
+from agentbench_api.services.scoring.scorer import (
     pass_at_k,
     success_rate,
     summarize_runs,
@@ -145,7 +145,7 @@ async def test_record_run_usage_classifies_gateway_budget_rejection(
     async def usage(*_args: object, **_kwargs: object) -> dict[str, int | float]:
         return {"tokens_in": 20, "tokens_out": 8, "cost_usd": 0.95, "calls": 2}
 
-    monkeypatch.setattr("agentbench_api.services.metrics.get_run_usage", usage)
+    monkeypatch.setattr("agentbench_api.services.scoring.metrics.get_run_usage", usage)
 
     await record_run_usage(
         uuid4(),

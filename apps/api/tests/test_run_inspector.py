@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from agentbench_api.models import Run
+from agentbench_api.db.models import Run
 from agentbench_api.routers.runs import get_run_faults, get_run_step, get_run_steps
 from fastapi import HTTPException
 from fastapi.encoders import jsonable_encoder

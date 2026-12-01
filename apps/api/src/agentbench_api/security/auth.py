@@ -11,8 +11,8 @@ from uuid import UUID
 from fastapi import Depends, Header, HTTPException, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.deps import get_session
-from agentbench_api.models import Run
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import Run
 
 
 async def require_api_key(

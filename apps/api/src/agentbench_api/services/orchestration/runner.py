@@ -19,16 +19,19 @@ from agentbench_tasks.validators.base import InfraError
 from pydantic import AnyHttpUrl
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from agentbench_api.config import Settings
-from agentbench_api.crypto import decrypt_agent_secret
-from agentbench_api.db import get_session_factory
-from agentbench_api.models import Agent, Run, TaskRecord
-from agentbench_api.repositories import claim_run, mark_run_terminal
-from agentbench_api.services.agent_request import _run_request_for, _task_model
-from agentbench_api.services.llm_gateway import managed_run_key
-from agentbench_api.services.metrics import record_run_usage
-from agentbench_api.services.sandbox import DockerSandbox
-from agentbench_api.services.validator import validate_run
+from agentbench_api.core.config import Settings
+from agentbench_api.core.crypto import decrypt_agent_secret
+from agentbench_api.db.models import Agent, Run, TaskRecord
+from agentbench_api.db.repositories import claim_run, mark_run_terminal
+from agentbench_api.db.session import get_session_factory
+from agentbench_api.services.execution.sandbox import DockerSandbox
+from agentbench_api.services.execution.validator import validate_run
+from agentbench_api.services.llm.llm_gateway import managed_run_key
+from agentbench_api.services.orchestration.agent_request import (
+    _run_request_for,
+    _task_model,
+)
+from agentbench_api.services.scoring.metrics import record_run_usage
 from agentbench_api.ws.hub import publish as hub_publish
 
 logger = structlog.get_logger(__name__)
@@ -311,7 +314,7 @@ async def finalize_benchmark(
     session_factory: async_sessionmaker[AsyncSession] | None = None,
 ) -> dict[str, Any]:
     """Compatibility entry point for benchmark summary finalization."""
-    from agentbench_api.services.benchmark_summary import (
+    from agentbench_api.services.scoring.benchmark_summary import (
         finalize_benchmark as finalize_summary,
     )
 

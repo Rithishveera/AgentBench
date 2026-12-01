@@ -10,8 +10,8 @@ from uuid import uuid4
 import httpx
 import pytest
 import respx
-from agentbench_api.config import Settings
-from agentbench_api.services.llm_gateway import (
+from agentbench_api.core.config import Settings
+from agentbench_api.services.llm.llm_gateway import (
     get_run_usage,
     managed_run_key,
     mint_run_key,
@@ -136,7 +136,7 @@ async def test_get_run_usage_aggregates_spend_logs_by_key_hash(monkeypatch) -> N
         finished_at=finished_at,
     )
     monkeypatch.setattr(
-        "agentbench_api.services.llm_gateway.get_session_factory",
+        "agentbench_api.services.llm.llm_gateway.get_session_factory",
         lambda: FakeSessionFactory(run),
     )
     route = respx.get("http://litellm.test/spend/logs/v2").mock(

@@ -7,9 +7,9 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
-from agentbench_api.config import Settings
+from agentbench_api.core.config import Settings
+from agentbench_api.db.models import Run
 from agentbench_api.main import create_app
-from agentbench_api.models import Run
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
 

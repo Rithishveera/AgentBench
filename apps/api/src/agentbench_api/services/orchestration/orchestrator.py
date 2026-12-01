@@ -11,8 +11,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.models import Agent, Benchmark, Run
-from agentbench_api.repositories import upsert_tasks
+from agentbench_api.db.models import Agent, Benchmark, Run
+from agentbench_api.db.repositories import upsert_tasks
 
 MAX_RUNS_PER_BENCHMARK = 5_000
 MAX_AGENT_IDS = 200
@@ -152,7 +152,7 @@ async def finalize_benchmark(
     *,
     session_factory: Any | None = None,
 ) -> dict[str, Any]:
-    from agentbench_api.services.runner import (
+    from agentbench_api.services.orchestration.runner import (
         finalize_benchmark as runner_finalize_benchmark,
     )
 

@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from agentbench_api.config import Settings
+from agentbench_api.core.config import Settings
 
 
 def create_engine(settings: Settings) -> AsyncEngine:

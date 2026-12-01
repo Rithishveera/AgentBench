@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.models import FaultEvent
+from agentbench_api.db.models import FaultEvent
 
 _ALLOWED_FAULT_TYPES = {
     "rate_limit_429",

@@ -7,7 +7,11 @@ from typing import Any
 
 import docker
 import pytest
-from agentbench_api.services.sandbox import SANDBOX_LABEL, DockerSandbox, Limits
+from agentbench_api.services.execution.sandbox import (
+    SANDBOX_LABEL,
+    DockerSandbox,
+    Limits,
+)
 from agentbench_tasks.loader import load_suite, visible_files
 from agentbench_tasks.schema import TaskLimits
 from agentbench_tasks.validators.base import ValidationContext

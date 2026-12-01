@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 import pytest
-from agentbench_api.services.fault_injector import classify_reactions, plan_faults
+from agentbench_api.services.llm.fault_injector import classify_reactions, plan_faults
 
 from infra.litellm.faults.hook import LiteLLMFaultHook
 

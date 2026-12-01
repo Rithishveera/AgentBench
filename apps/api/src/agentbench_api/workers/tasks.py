@@ -12,9 +12,9 @@ from uuid import UUID
 from agentbench_tasks.loader import Suite, load_suite
 from redis.asyncio import Redis
 
-from agentbench_api.config import Settings
-from agentbench_api.db import get_session_factory
-from agentbench_api.services.runner import execute_run
+from agentbench_api.core.config import Settings
+from agentbench_api.db.session import get_session_factory
+from agentbench_api.services.orchestration.runner import execute_run
 
 
 @dataclass(slots=True)

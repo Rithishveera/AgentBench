@@ -7,7 +7,7 @@ from collections.abc import AsyncIterator
 from fastapi import Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.db import get_session_factory
+from agentbench_api.db.session import get_session_factory
 
 
 async def get_session(request: Request) -> AsyncIterator[AsyncSession]:

@@ -19,7 +19,7 @@ from agentbench_tasks.validators.base import (
 )
 from agentbench_tasks.validators.tests_pass import TestsPassValidator
 
-from agentbench_api.services.sandbox import DockerSandbox
+from agentbench_api.services.execution.sandbox import DockerSandbox
 
 VALIDATORS: dict[str, Validator] = {"tests_pass": TestsPassValidator()}
 

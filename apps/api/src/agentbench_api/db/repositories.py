@@ -12,7 +12,7 @@ from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.models import Run, Step, TaskRecord
+from agentbench_api.db.models import Run, Step, TaskRecord
 
 TerminalRunStatus = Literal["completed", "agent_error", "timeout", "infra_error"]
 MAX_STEP_BATCH = 100

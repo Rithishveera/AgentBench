@@ -9,8 +9,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from agentbench_api.deps import get_session
-from agentbench_api.models import FaultEvent, Run, Step
+from agentbench_api.core.deps import get_session
+from agentbench_api.db.models import FaultEvent, Run, Step
 from agentbench_api.security.auth import require_api_key
 
 router = APIRouter(prefix="/runs", tags=["runs"])

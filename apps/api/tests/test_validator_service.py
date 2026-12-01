@@ -4,11 +4,11 @@ import asyncio
 from pathlib import Path
 from typing import Any
 
-import agentbench_api.services.validator as validator_service
+import agentbench_api.services.execution.validator as validator_service
 import docker
 import pytest
 import yaml
-from agentbench_api.services.sandbox import DockerSandbox
+from agentbench_api.services.execution.sandbox import DockerSandbox
 from agentbench_tasks.loader import load_suite
 from agentbench_tasks.validators.base import InfraError, SandboxResult
 from agentbench_tasks.validators.tests_pass import JUNIT_PATH, PATCH_PATH

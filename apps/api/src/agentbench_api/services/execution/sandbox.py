@@ -18,7 +18,7 @@ from docker.client import DockerClient
 from docker.models.containers import Container
 from pydantic import BaseModel, ConfigDict, Field
 
-from agentbench_api.services.sandbox_archive import (
+from agentbench_api.services.execution.sandbox_archive import (
     _make_archive,
     _read_archive,
     _read_logs,
