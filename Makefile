@@ -1,10 +1,10 @@
 .PHONY: up down check test fmt sandbox-image qa-tasks migrate check-agent-network gen-types demo
 
 up:
-	docker compose up -d --wait
+	docker compose -f docker/docker-compose.yml up -d --wait
 
 down:
-	docker compose down
+	docker compose -f docker/docker-compose.yml down
 
 check:
 	uv run --all-packages ruff check .
@@ -28,19 +28,19 @@ fmt:
 	uv run --all-packages ruff format .
 
 sandbox-image:
-	docker build --target sandbox -f infra/docker/sandbox.Dockerfile -t agentbench/sandbox:py312 .
+	docker build --target sandbox -f simulation/sandbox/sandbox.Dockerfile -t agentbench/sandbox:py312 .
 
 qa-tasks:
-	docker compose --profile qa run --rm --build qa-runner
+	docker compose -f docker/docker-compose.yml --profile qa run --rm --build qa-runner
 
 migrate:
-	uv run --package agentbench-api alembic -c apps/api/alembic.ini upgrade head
+	uv run --package agentbench-api alembic -c backend/alembic.ini upgrade head
 
 check-agent-network:
-	docker compose --profile network-check run --rm --build plain-coder-network-check
+	docker compose -f docker/docker-compose.yml --profile network-check run --rm --build plain-coder-network-check
 
 demo:
-	docker compose -f docker-compose.demo.yml up -d --build --wait
-	docker compose -f docker-compose.demo.yml exec -T api alembic -c apps/api/alembic.ini upgrade head
-	docker compose -f docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
+	docker compose -f docker/docker-compose.demo.yml up -d --build --wait
+	docker compose -f docker/docker-compose.demo.yml exec -T api alembic -c backend/alembic.ini upgrade head
+	docker compose -f docker/docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
 	@echo "AgentBench demo ready at http://localhost:3000"

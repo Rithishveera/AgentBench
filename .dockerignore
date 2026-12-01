@@ -14,4 +14,4 @@ __pycache__
 **/__pycache__
 .vscode
 **/.vscode
-apps/web/.env*
+frontend/.env*

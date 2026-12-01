@@ -8,7 +8,7 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["apps/api", "packages/agent-sdk", "packages/task-spec"]
+members = ["backend", "sdk", "simulation/task-spec"]
 
 [dependency-groups]
 dev = [
@@ -39,20 +39,20 @@ indent-style = "space"
 python_version = "3.12"
 strict = true
 files = [
-    "apps/api/src",
-    "packages/agent-sdk/src",
-    "packages/task-spec/src",
+    "backend/src",
+    "sdk/src",
+    "simulation/task-spec/src",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 addopts = "--import-mode=importlib"
-testpaths = ["apps/api/tests", "packages/agent-sdk/tests", "packages/task-spec/tests"]
+testpaths = ["backend/tests", "sdk/tests", "simulation/task-spec/tests"]
 pythonpath = [
     ".",
-    "apps/api/src",
-    "packages/agent-sdk/src",
-    "packages/task-spec/src",
+    "backend/src",
+    "sdk/src",
+    "simulation/task-spec/src",
 ]
 markers = [
     "docker: requires an available Docker daemon",

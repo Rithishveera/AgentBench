@@ -17,5 +17,5 @@ build/
 *.egg-info/
 .next/
 out/
-apps/web/next-env.d.ts
+frontend/next-env.d.ts
 *.tsbuildinfo
