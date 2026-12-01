@@ -130,3 +130,10 @@
 - `BenchmarkMonitor` (updated): renders a live agents×tasks progress matrix, running cost tile, ETA tile, "● Live" indicator, and RAF-batched delta updates; falls back to 3-second `refetchInterval` polling when WS fails twice.
 - `apps/api/scripts/load_test_ws.py`: 200-concurrent-client WS load test; reports p50/p95 connect latency, error count, and optional RSS.
 - `make check` gates: Ruff (`All checks passed`), mypy (`Success` on new files), pytest (`159 passed, 16 skipped`).
+
+## M14
+- `GET /results/compare?a&b&suite&agent_a&agent_b`: returns selected agents' metric deltas, per-task pass counts/disagreement, Wilson interval overlap, and cost/duration buckets from stored benchmark summaries only; rejects task-digest mismatches with 409.
+- `summarize_runs(runs) -> dict[str, Any]`: adds persisted `duration_distribution_ms` buckets.
+- `/compare?suite=...&agent_a=...&agent_b=...`: shareable agent/suite selection, metric cards with overlap badge, disagreement-sorted task table, and lazily loaded cost/success, cost histogram, and per-task charts.
+- `ComparePanel({ agents, suites, loadError }) -> JSX.Element`, `CompareCharts({ data }) -> JSX.Element`, and `GET /api/results/compare`: dashboard comparison, Recharts dynamic chunk, and server-side API proxy.
+- `make check` equivalent: Ruff checks, strict Mypy, pytest (`162 passed, 16 skipped`), web typecheck/tests/token checks, and client-secret scan pass. Full Ruff format check reports two pre-existing formatting issues in `apps/api/src/agentbench_api/routers/internal.py` and `apps/api/src/agentbench_api/services/benchmark_summary.py`; Next build compiles but stops at the pre-existing production `/styleguide` `notFound()` during page-data collection. Build manifest confirms the homepage excludes the lazy chart chunks.

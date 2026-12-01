@@ -94,6 +94,28 @@ def _cost_distribution(values: Sequence[float]) -> dict[str, int]:
     return buckets
 
 
+def _duration_distribution(values: Sequence[int]) -> dict[str, int]:
+    buckets = {
+        "under_1s": 0,
+        "1_to_5s": 0,
+        "5_to_15s": 0,
+        "15_to_60s": 0,
+        "60s_or_more": 0,
+    }
+    for value in values:
+        if value < 1_000:
+            buckets["under_1s"] += 1
+        elif value < 5_000:
+            buckets["1_to_5s"] += 1
+        elif value < 15_000:
+            buckets["5_to_15s"] += 1
+        elif value < 60_000:
+            buckets["15_to_60s"] += 1
+        else:
+            buckets["60s_or_more"] += 1
+    return buckets
+
+
 def summarize_runs(runs: Sequence[dict[str, Any]]) -> dict[str, Any]:
     scored = [
         run
@@ -217,6 +239,7 @@ def summarize_runs(runs: Sequence[dict[str, Any]]) -> dict[str, Any]:
                 else 0.0
             ),
         },
+        "duration_distribution_ms": _duration_distribution(duration_values),
         "steps_mean": (sum(steps) / len(steps)) if steps else 0.0,
         "tool_calls_mean": (sum(tool_calls) / len(tool_calls)) if tool_calls else 0.0,
     }

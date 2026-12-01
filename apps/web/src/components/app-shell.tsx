@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Bot, ChartNoAxesCombined, CirclePlus, ShieldCheck } from "lucide-react";
+import { Bot, ChartNoAxesCombined, CirclePlus, GitCompareArrows, ShieldCheck } from "lucide-react";
 import { Wordmark } from "@/components/ui/wordmark";
 
 const links = [
   { href: "/", label: "Leaderboard", icon: ChartNoAxesCombined },
+  { href: "/compare", label: "Compare", icon: GitCompareArrows },
   { href: "/agents", label: "Agents", icon: Bot },
   { href: "/benchmarks/new", label: "New benchmark", icon: CirclePlus },
 ];

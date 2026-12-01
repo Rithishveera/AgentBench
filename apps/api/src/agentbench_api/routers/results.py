@@ -44,6 +44,35 @@ def _etag_response(request: Request, payload: dict[str, object]) -> Response:
     return response
 
 
+def _metric_value(summary: dict[str, Any], key: str) -> float:
+    value = summary.get(key)
+    return float(value) if isinstance(value, (int, float)) else 0.0
+
+
+def _selected_agent_summary(
+    benchmark: Benchmark,
+    agent_id: str | None,
+) -> tuple[str, dict[str, Any]]:
+    summary = benchmark.summary or {}
+    agents = summary.get("agents")
+    if not isinstance(agents, dict) or not agents:
+        raise HTTPException(
+            status_code=409, detail="Benchmark agent summaries are missing"
+        )
+    selected_id = agent_id or (next(iter(agents)) if len(agents) == 1 else None)
+    if selected_id is None or selected_id not in agents:
+        raise HTTPException(
+            status_code=422,
+            detail="Select an agent present in each benchmark",
+        )
+    agent_summary = agents[selected_id]
+    if not isinstance(agent_summary, dict):
+        raise HTTPException(
+            status_code=409, detail="Benchmark agent summary is invalid"
+        )
+    return selected_id, agent_summary
+
+
 @router.get("/leaderboard")
 async def leaderboard(
     request: Request,
@@ -104,6 +133,8 @@ async def compare_benchmarks(
     a: Annotated[UUID, Query(...)],
     b: Annotated[UUID, Query(...)],
     suite: Annotated[str | None, Query()] = None,
+    agent_a: Annotated[str | None, Query()] = None,
+    agent_b: Annotated[str | None, Query()] = None,
 ) -> Response:
     benchmark_a = await session.get(Benchmark, a)
     benchmark_b = await session.get(Benchmark, b)
@@ -123,51 +154,91 @@ async def compare_benchmarks(
         )
     if digest_a != digest_b:
         raise HTTPException(status_code=409, detail="Benchmark task digests differ")
+    selected_a, summary_a = _selected_agent_summary(benchmark_a, agent_a)
+    selected_b, summary_b = _selected_agent_summary(benchmark_b, agent_b)
     task_ids = sorted((digest_a or {}).keys())
     task_rows = []
     for task_id in task_ids:
-        a_task = (benchmark_a.summary or {}).get("task_passes", {}).get(task_id, {})
-        b_task = (benchmark_b.summary or {}).get("task_passes", {}).get(task_id, {})
+        a_task = summary_a.get("task_passes", {}).get(task_id, {})
+        b_task = summary_b.get("task_passes", {}).get(task_id, {})
         a_attempts = int(a_task.get("attempts", 0))
         b_attempts = int(b_task.get("attempts", 0))
         a_passes = int(a_task.get("passes", 0))
         b_passes = int(b_task.get("passes", 0))
+        a_rate = (a_passes / a_attempts) if a_attempts else 0.0
+        b_rate = (b_passes / b_attempts) if b_attempts else 0.0
         task_rows.append(
             {
                 "task_id": task_id,
                 "a_passes": a_passes,
+                "a_attempts": a_attempts,
                 "b_passes": b_passes,
+                "b_attempts": b_attempts,
                 "delta": b_passes - a_passes,
-                "a_success_rate": (a_passes / a_attempts) if a_attempts else 0.0,
-                "b_success_rate": (b_passes / b_attempts) if b_attempts else 0.0,
+                "a_success_rate": a_rate,
+                "b_success_rate": b_rate,
+                "disagreement": abs(b_rate - a_rate),
             }
         )
+    ci_a = summary_a.get("ci", [0.0, 0.0])
+    ci_b = summary_b.get("ci", [0.0, 0.0])
+    ci_overlap: bool | None = None
+    if (
+        isinstance(ci_a, list)
+        and len(ci_a) == 2
+        and all(isinstance(value, (int, float)) for value in ci_a)
+        and isinstance(ci_b, list)
+        and len(ci_b) == 2
+        and all(isinstance(value, (int, float)) for value in ci_b)
+    ):
+        ci_overlap = float(ci_a[0]) <= float(ci_b[1]) and float(ci_b[0]) <= float(
+            ci_a[1]
+        )
+    duration_a = summary_a.get("duration_ms", {})
+    duration_b = summary_b.get("duration_ms", {})
+    pass_a = summary_a.get("pass_at_k", {})
+    pass_b = summary_b.get("pass_at_k", {})
     payload = {
         "a": {
             "id": str(a),
+            "agent_id": selected_a,
             "status": benchmark_a.status,
-            "summary": benchmark_a.summary,
+            "summary": summary_a,
         },
         "b": {
             "id": str(b),
+            "agent_id": selected_b,
             "status": benchmark_b.status,
-            "summary": benchmark_b.summary,
+            "summary": summary_b,
         },
         "deltas": {
-            "success_rate": float(
-                (benchmark_b.summary or {})
-                .get("overall", {})
-                .get(
-                    "success_rate",
-                    0.0,
-                )
-                - (benchmark_a.summary or {})
-                .get("overall", {})
-                .get(
-                    "success_rate",
-                    0.0,
-                )
-            )
+            "success_rate": _metric_value(summary_b, "success_rate")
+            - _metric_value(summary_a, "success_rate"),
+            "pass_at_k": _metric_value(pass_b, "value")
+            - _metric_value(pass_a, "value"),
+            "cost_per_success_usd": _metric_value(summary_b, "cost_per_success_usd")
+            - _metric_value(summary_a, "cost_per_success_usd"),
+            "mean_cost_per_run_usd": _metric_value(summary_b, "mean_cost_per_run_usd")
+            - _metric_value(summary_a, "mean_cost_per_run_usd"),
+            "duration_p50_ms": _metric_value(duration_b, "p50")
+            - _metric_value(duration_a, "p50"),
+            "duration_p95_ms": _metric_value(duration_b, "p95")
+            - _metric_value(duration_a, "p95"),
+            "duration_mean_ms": _metric_value(duration_b, "mean")
+            - _metric_value(duration_a, "mean"),
+            "resilience": _metric_value(summary_b, "resilience")
+            - _metric_value(summary_a, "resilience"),
+            "recovery_rate": _metric_value(summary_b, "recovery_rate")
+            - _metric_value(summary_a, "recovery_rate"),
+        },
+        "success_rate_ci_overlap": ci_overlap,
+        "cost_distribution": {
+            "a": summary_a.get("cost_distribution_usd", {}),
+            "b": summary_b.get("cost_distribution_usd", {}),
+        },
+        "duration_distribution_ms": {
+            "a": summary_a.get("duration_distribution_ms", {}),
+            "b": summary_b.get("duration_distribution_ms", {}),
         },
         "task_differences": task_rows,
     }

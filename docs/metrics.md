@@ -46,6 +46,10 @@ $$
 
 The result is clipped to $[0, 1]$.
 
+The comparison view labels estimates as "not statistically distinguishable"
+when the two stored Wilson 95% intervals overlap. This is a conservative visual
+cue, not a substitute for a dedicated hypothesis test.
+
 ## pass^k
 
 For each task with $n$ attempts and $c$ passed attempts, the pass^k estimator is:
@@ -78,6 +82,10 @@ $$
 $$
 
 and returns $d_{(\text{rank})}$.
+
+Summaries also bucket measured run durations in milliseconds as `under_1s`,
+`1_to_5s`, `5_to_15s`, `15_to_60s`, and `60s_or_more`. The lower bound is
+inclusive in each bucket and the upper bound exclusive.
 
 ## Failure-cause breakdown
 
@@ -174,3 +182,6 @@ infrastructure-error attempts visible.
 - `0_01_to_0_10`: $0.01 <= cost < $0.10
 - `0_10_to_1`: $0.10 <= cost < $1.00
 - `1_or_more`: cost >= $1.00
+
+The compare endpoint returns these cost and duration distributions directly
+from each benchmark's stored summary; it does not scan individual run rows.

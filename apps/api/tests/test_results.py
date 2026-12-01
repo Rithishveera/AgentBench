@@ -146,9 +146,18 @@ async def test_compare_reports_deltas_when_task_digests_match() -> None:
         suite_id="coding",
         status="completed",
         summary={
-            "overall": {"success_rate": 0.4},
             "task_digests": {"task-a": "digest"},
-            "task_passes": {"task-a": {"attempts": 2, "passes": 1}},
+            "agents": {
+                "agent-a": {
+                    "success_rate": 0.4,
+                    "ci": [0.1, 0.7],
+                    "n": 5,
+                    "pass_at_k": {"value": 0.4},
+                    "task_passes": {"task-a": {"attempts": 2, "passes": 1}},
+                    "cost_distribution_usd": {"under_0_01": 2},
+                    "duration_distribution_ms": {"under_1s": 2},
+                }
+            },
         },
     )
     benchmark_b = Benchmark(
@@ -156,9 +165,18 @@ async def test_compare_reports_deltas_when_task_digests_match() -> None:
         suite_id="coding",
         status="completed",
         summary={
-            "overall": {"success_rate": 0.6},
             "task_digests": {"task-a": "digest"},
-            "task_passes": {"task-a": {"attempts": 2, "passes": 2}},
+            "agents": {
+                "agent-b": {
+                    "success_rate": 0.6,
+                    "ci": [0.3, 0.9],
+                    "n": 5,
+                    "pass_at_k": {"value": 0.6},
+                    "task_passes": {"task-a": {"attempts": 2, "passes": 2}},
+                    "cost_distribution_usd": {"under_0_01": 1},
+                    "duration_distribution_ms": {"under_1s": 1},
+                }
+            },
         },
     )
     session = FakeSession(benchmarks=[benchmark_a, benchmark_b])
@@ -175,3 +193,96 @@ async def test_compare_reports_deltas_when_task_digests_match() -> None:
     assert response.status_code == 200
     assert payload["deltas"]["success_rate"] == pytest.approx(0.2)
     assert payload["task_differences"][0]["delta"] == 1
+    assert payload["task_differences"][0]["a_attempts"] == 2
+    assert payload["success_rate_ci_overlap"] is True
+    assert payload["cost_distribution"]["a"] == {"under_0_01": 2}
+    assert payload["duration_distribution_ms"]["b"] == {"under_1s": 1}
+
+
+@pytest.mark.asyncio
+async def test_compare_marks_separated_confidence_intervals_distinguishable() -> None:
+    benchmark_a = Benchmark(
+        id=uuid4(),
+        suite_id="coding",
+        status="completed",
+        summary={
+            "task_digests": {"task-a": "digest"},
+            "agents": {
+                "agent-a": {
+                    "success_rate": 0.2,
+                    "ci": [0.1, 0.3],
+                    "task_passes": {"task-a": {"attempts": 10, "passes": 2}},
+                }
+            },
+        },
+    )
+    benchmark_b = Benchmark(
+        id=uuid4(),
+        suite_id="coding",
+        status="completed",
+        summary={
+            "task_digests": {"task-a": "digest"},
+            "agents": {
+                "agent-b": {
+                    "success_rate": 0.8,
+                    "ci": [0.7, 0.9],
+                    "task_passes": {"task-a": {"attempts": 10, "passes": 8}},
+                }
+            },
+        },
+    )
+    session = FakeSession(benchmarks=[benchmark_a, benchmark_b])
+
+    response = await compare_benchmarks(
+        _request(),
+        session,
+        None,
+        benchmark_a.id,
+        benchmark_b.id,
+    )
+
+    payload = json.loads(response.body)
+    assert payload["success_rate_ci_overlap"] is False
+
+
+@pytest.mark.asyncio
+async def test_compare_selects_each_agent_from_one_multi_agent_summary() -> None:
+    benchmark = Benchmark(
+        id=uuid4(),
+        suite_id="coding",
+        status="completed",
+        summary={
+            "task_digests": {"task-a": "digest"},
+            "agents": {
+                "agent-a": {
+                    "success_rate": 0.25,
+                    "ci": [0.1, 0.5],
+                    "task_passes": {"task-a": {"attempts": 4, "passes": 1}},
+                },
+                "agent-b": {
+                    "success_rate": 0.75,
+                    "ci": [0.5, 0.9],
+                    "task_passes": {"task-a": {"attempts": 4, "passes": 3}},
+                },
+            },
+        },
+    )
+    session = FakeSession(benchmarks=[benchmark])
+
+    response = await compare_benchmarks(
+        _request(),
+        session,
+        None,
+        benchmark.id,
+        benchmark.id,
+        agent_a="agent-a",
+        agent_b="agent-b",
+    )
+
+    payload = json.loads(response.body)
+    assert payload["a"]["agent_id"] == "agent-a"
+    assert payload["b"]["agent_id"] == "agent-b"
+    assert payload["task_differences"][0]["a_passes"] == 1
+    assert payload["task_differences"][0]["b_passes"] == 3
+    assert payload["success_rate_ci_overlap"] is True
+    assert session.query_count == 0

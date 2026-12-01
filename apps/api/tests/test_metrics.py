@@ -70,6 +70,25 @@ def test_cost_metrics_include_all_spend_and_bucket_each_run() -> None:
     }
 
 
+def test_duration_distribution_buckets_every_measured_run() -> None:
+    summary = summarize_runs(
+        [
+            {"status": "completed", "duration_ms": 999},
+            {"status": "completed", "duration_ms": 1_000},
+            {"status": "agent_error", "duration_ms": 5_000},
+            {"status": "timeout", "duration_ms": 15_000},
+            {"status": "infra_error", "duration_ms": 60_000},
+        ]
+    )
+    assert summary["duration_distribution_ms"] == {
+        "under_1s": 1,
+        "1_to_5s": 1,
+        "5_to_15s": 1,
+        "15_to_60s": 1,
+        "60s_or_more": 1,
+    }
+
+
 class _FakeScalarResult:
     def __init__(self, values: list[tuple[str, dict[str, object]]]) -> None:
         self.values = values
