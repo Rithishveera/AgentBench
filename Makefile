@@ -34,13 +34,13 @@ qa-tasks:
 	docker compose --profile qa run --rm --build qa-runner
 
 migrate:
-	uv run --package agentbench-api alembic upgrade head
+	uv run --package agentbench-api alembic -c apps/api/alembic.ini upgrade head
 
 check-agent-network:
 	docker compose --profile network-check run --rm --build plain-coder-network-check
 
 demo:
 	docker compose -f docker-compose.demo.yml up -d --build --wait
-	docker compose -f docker-compose.demo.yml exec -T api alembic upgrade head
+	docker compose -f docker-compose.demo.yml exec -T api alembic -c apps/api/alembic.ini upgrade head
 	docker compose -f docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
 	@echo "AgentBench demo ready at http://localhost:3000"

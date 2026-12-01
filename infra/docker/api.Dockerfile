@@ -3,8 +3,8 @@ FROM python:3.12-slim
 COPY --from=ghcr.io/astral-sh/uv:0.13.8 /uv /uvx /bin/
 
 WORKDIR /workspace
-COPY alembic.ini ./
-COPY migrations ./migrations
+COPY apps/api/alembic.ini apps/api/alembic.ini
+COPY apps/api/migrations apps/api/migrations
 COPY pyproject.toml uv.lock ./
 COPY apps/api/pyproject.toml apps/api/pyproject.toml
 COPY apps/api/src apps/api/src

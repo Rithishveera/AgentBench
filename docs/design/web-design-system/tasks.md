@@ -9,7 +9,7 @@ Migrate the AgentBench web app (`apps/web`) from its current default styling to 
 ## Tasks
 
 - [x] 1. Pre-migration audit — record baseline counts in PROGRESS.md
-  - Create `apps/web/PROGRESS.md` with a "Pre-migration audit" section.
+  - Add a "Pre-migration audit" section to the Web section of `docs/PROGRESS.md`.
   - In that section, record counts (using `grep -rn` or ripgrep across `.ts`, `.tsx`, `.css`, `.scss` under `apps/web/src`, excluding `*.test.*` and `*.spec.*`):
     - Number of hex color literals matching `#[0-9a-fA-F]{3,8}`
     - Number of `rgb()` / `hsl()` literals

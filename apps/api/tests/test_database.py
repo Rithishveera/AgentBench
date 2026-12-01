@@ -45,7 +45,7 @@ def database_url() -> str:
 
 
 def _alembic(database_url: str) -> Config:
-    config = Config(str(ROOT / "alembic.ini"))
+    config = Config(str(ROOT / "apps" / "api" / "alembic.ini"))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
     return config
 

@@ -2,7 +2,7 @@
 Load test: 200 concurrent WebSocket clients on one benchmark.
 
 Usage:
-    python apps/api/scripts/load_test_ws.py \
+    python scripts/load_test_ws.py \
         --api-url http://localhost:8000 \
         --api-key <key> \
         --benchmark-id <uuid> \

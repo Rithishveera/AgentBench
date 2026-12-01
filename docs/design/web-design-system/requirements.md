@@ -32,7 +32,7 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 - **Red_Glow**: `#E0776D` — red for small text and icons on Ink.
 - **Bricolage_Grotesque**: Variable font (wght 200–800, wdth 75–100, opsz), self-hosted via `next/font/google`.
 - **Space_Mono**: Monospace font used exclusively inside `pre`/`code` blocks.
-- **PROGRESS_md**: `apps/web/PROGRESS.md` — documents the pre-migration audit counts, any test-selector updates, and bundle CSS sizes before and after.
+- **PROGRESS_md**: `docs/PROGRESS.md` (Web section) — documents the pre-migration audit counts, any test-selector updates, and bundle CSS sizes before and after.
 
 ---
 

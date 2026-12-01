@@ -109,3 +109,5 @@ See [docs/architecture.md](docs/architecture.md) for the threat model and
   external service availability; confidence intervals do not remove bias.
 - The sandbox reduces risk but cannot guarantee protection from host-kernel or
   Docker-daemon compromise.
+
+Progress history: [docs/PROGRESS.md](docs/PROGRESS.md).

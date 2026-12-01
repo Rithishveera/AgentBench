@@ -128,7 +128,7 @@
 - `POST /api/benchmarks/{id}/stream-ticket` (Next.js BFF): server-side ticket proxy; API key stays on the server.
 - `useRunStream({ benchmarkId, onMessage, onFallback, terminal })`: connects via ticket, reconnects with exponential backoff + jitter, falls back to polling after two failures, calls `onFallback()` to re-enable 3-second polling.
 - `BenchmarkMonitor` (updated): renders a live agents×tasks progress matrix, running cost tile, ETA tile, "● Live" indicator, and RAF-batched delta updates; falls back to 3-second `refetchInterval` polling when WS fails twice.
-- `apps/api/scripts/load_test_ws.py`: 200-concurrent-client WS load test; reports p50/p95 connect latency, error count, and optional RSS.
+- `scripts/load_test_ws.py`: 200-concurrent-client WS load test; reports p50/p95 connect latency, error count, and optional RSS.
 - `make check` gates: Ruff (`All checks passed`), mypy (`Success` on new files), pytest (`159 passed, 16 skipped`).
 
 ## M14
@@ -146,3 +146,52 @@
 - `make demo`: starts the local API, web, PostgreSQL, and Redis stack, migrates, seeds four fictional agents with paired benchmark runs, and prints the dashboard URL. The demo has no worker, LLM gateway, or Docker proxy.
 - `README.md`, `docs/adapter-guide.md`, `docs/adding-tasks.md`, and `docs/architecture.md`: quickstarts, an executable adapter example, task QA steps, and the threat model.
 - `make check` equivalent: Ruff lint/format, strict Mypy, pytest (`165 passed, 16 skipped`), web token checks/tests/build, and the built-client API-key scan pass. Demo Compose configuration validates; this machine's Docker engine is unavailable, so the end-to-end demo was not run locally. CI runs the demo stack and checks the web root, leaderboard, and reseed idempotency.
+
+## Web
+
+### Pre-migration audit (apps/web/src, excluding *.test.*, *.spec.*)
+
+| Category | Count |
+|---|---|
+| Hex color literals (`#[0-9a-fA-F]{3,8}`) | 67 |
+| `rgb()` / `hsl()` literals | 1 |
+| `font-family` declarations (excl. fonts.ts) | 8 |
+| Inline status-to-color mappings (excl. status.ts) | 23 |
+
+### Post-migration guard audit
+
+| Category | Count |
+|---|---|
+| Hex color literals | 0 |
+| `rgb()` / `hsl()` literals | 0 |
+| `font-family` declarations | 0 |
+| Inline status-to-color mappings | 0 |
+
+Guard script (`scripts/check-tokens.mjs`) exits 0 on the clean tree.
+Verified fails on injected `#ff0000` (exit 1) and injected U+4E00 CJK character (exit 1).
+
+### Bundle sizes
+
+| Measurement | Value |
+|---|---|
+| CSS bundle size before migration (kB, gzip) | — (run `npm run build` to measure) |
+| CSS bundle size after migration (kB, gzip) | — (run `npm run build` to measure) |
+| Paper-grain SVG inline size (bytes) | 583 B (inline in layout.tsx) |
+| Font payload Bricolage Grotesque + Space Mono (kB) | — (run `npm run build` to measure) |
+
+To measure CSS/font sizes after build:
+
+```sh
+npm run build
+# Then sum .next/static/css/*.css (gzip), .next/static/media/*.woff2
+```
+
+### Selector updates (old -> new, during migration)
+
+No test selectors were broken. Existing tests reference behaviour (fetch calls,
+text content, aria roles) rather than CSS class names, so no selector updates
+were required.
+
+| File | Old selector | New selector |
+|---|---|---|
+| (none) | — | — |

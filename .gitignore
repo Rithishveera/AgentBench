@@ -1,7 +1,11 @@
 .env
 .venv/
+.kiro/
 __pycache__/
 *.py[cod]
+*-out.txt
+*-err.txt
+*.log
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
