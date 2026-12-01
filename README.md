@@ -9,13 +9,22 @@ Start with a seeded local demo, or connect your own agents and model gateway.
 
 ## Repository structure
 
-- `apps/`: FastAPI platform and Next.js dashboard.
-- `packages/`: shared Python SDK and task-spec packages.
-- `infra/`: Docker images and service configuration.
-- `agents/`: example external HTTP agents and agent tools.
-- `scripts/`: local seed and WebSocket load-test entry points.
-- `docs/`: architecture, metrics, adapter, task-authoring, and design references.
-- `suites/`: versioned task fixtures, hidden tests, and reference patches.
+```text
+agentbench/
+├── frontend/        # Next.js dashboard
+├── backend/         # FastAPI + worker + DB + migrations
+├── sdk/             # Agent SDK
+├── simulation/      # Everything that runs agents on tasks
+│   ├── task-spec/   # Task format + validators
+│   ├── suites/      # Task content
+│   ├── agents/      # Sample agents
+│   ├── sandbox/     # Sandbox image, seccomp
+│   └── litellm/     # LLM gateway + fault hook
+├── docker/          # Dockerfiles, Compose, nginx, Postgres config
+├── docs/
+├── scripts/
+└── Makefile, README.md, .env.example, pyproject.toml, pnpm-workspace.yaml
+```
 
 ## Try the demo
 
@@ -36,7 +45,7 @@ without duplicating or changing the seeded results.
 Stop the demo with:
 
 ```sh
-docker compose -f docker-compose.demo.yml down
+docker compose -f docker/docker-compose.demo.yml down
 ```
 
 ## Run real benchmarks
@@ -48,7 +57,7 @@ docker compose -f docker-compose.demo.yml down
 3. Start the platform and worker/agent profiles:
 
    ```sh
-   docker compose --profile worker --profile agents up -d --build --wait
+   docker compose -f docker/docker-compose.yml --profile worker --profile agents up -d --build --wait
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000), register an externally
