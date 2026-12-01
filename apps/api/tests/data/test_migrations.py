@@ -9,8 +9,8 @@ from alembic.config import Config
 from dotenv import load_dotenv
 
 pytestmark = pytest.mark.postgres
-REPO_ROOT = Path(__file__).resolve().parents[2]
-API_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[4]
+API_ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_migration_upgrade_downgrade_upgrade() -> None:

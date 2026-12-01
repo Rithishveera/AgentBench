@@ -13,7 +13,7 @@ from agentbench_tasks.loader import load_suite
 from agentbench_tasks.validators.base import InfraError, SandboxResult
 from agentbench_tasks.validators.tests_pass import JUNIT_PATH, PATCH_PATH
 
-SUITES_DIR = Path(__file__).resolve().parents[3] / "suites" / "coding"
+SUITES_DIR = Path(__file__).resolve().parents[4] / "suites" / "coding"
 
 
 class _QaSandbox:
