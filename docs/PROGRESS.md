@@ -86,7 +86,7 @@
 - `summarize_runs(...)`: adds cost per success, mean cost per run, and cost distribution buckets to benchmark summaries.
 - `GET /internal/health`: health endpoint exposed through the agent ingress alongside `/health` and `/internal/*` callbacks.
 - `make check-agent-network`: runs the plain-coder image connectivity probe against the Compose network boundary.
-- `infra/litellm/config.yaml`, `infra/nginx/agents.conf`, and `docs/networking.md`: env-backed gateway configuration and the agent-facing route/network policy.
+- `simulation/litellm/config.yaml`, `docker/nginx/agents.conf`, and `docs/networking.md`: env-backed gateway configuration and the agent-facing route/network policy.
 
 ## M10
 - `FaultSpec(...) -> FaultSpec` and `FaultPlan(...) -> FaultPlan`: typed, replayable fault schedules tied to a benchmark seed and run ID.
@@ -98,7 +98,7 @@
 - `make check`: verified with Ruff, strict Mypy, and pytest (`139 passed, 16 skipped`).
 
 ## M11
-- `apps/api/openapi.json` and `make gen-types`: generate the typed TypeScript API paths used by the dashboard client.
+- `backend/openapi.json` and `make gen-types`: generate the typed TypeScript API paths used by the dashboard client.
 - `apiClient() -> Client<paths>` and `allAgents() -> Promise<Agent[]>`: server-only API access with `X-API-Key` and uncached requests.
 - `GET /benchmarks/{benchmark_id}/runs`: keyset-paginated benchmark run status rows without artifacts.
 - `GET/POST /api/agents`, `GET /api/suites`, `GET /api/suites/{suite_id}/tasks`, `GET /api/results/leaderboard`, `POST /api/benchmarks`, and `GET /api/benchmarks/{benchmark_id}`: same-origin Next.js BFF routes.
@@ -136,7 +136,7 @@
 - `summarize_runs(runs) -> dict[str, Any]`: adds persisted `duration_distribution_ms` buckets.
 - `/compare?suite=...&agent_a=...&agent_b=...`: shareable agent/suite selection, metric cards with overlap badge, disagreement-sorted task table, and lazily loaded cost/success, cost histogram, and per-task charts.
 - `ComparePanel({ agents, suites, loadError }) -> JSX.Element`, `CompareCharts({ data }) -> JSX.Element`, and `GET /api/results/compare`: dashboard comparison, Recharts dynamic chunk, and server-side API proxy.
-- `make check` equivalent: Ruff checks, strict Mypy, pytest (`162 passed, 16 skipped`), web typecheck/tests/token checks, and client-secret scan pass. Full Ruff format check reports two pre-existing formatting issues in `apps/api/src/agentbench_api/routers/internal.py` and `apps/api/src/agentbench_api/services/benchmark_summary.py`; Next build compiles but stops at the pre-existing production `/styleguide` `notFound()` during page-data collection. Build manifest confirms the homepage excludes the lazy chart chunks.
+- `make check` equivalent: Ruff checks, strict Mypy, pytest (`162 passed, 16 skipped`), web typecheck/tests/token checks, and client-secret scan pass. Full Ruff format check reports two pre-existing formatting issues in `backend/src/agentbench_api/routers/internal.py` and `backend/src/agentbench_api/services/benchmark_summary.py`; Next build compiles but stops at the pre-existing production `/styleguide` `notFound()` during page-data collection. Build manifest confirms the homepage excludes the lazy chart chunks.
 
 ## M15
 - `async def seed_demo_data(*, session_factory: async_sessionmaker[AsyncSession] | None = None, settings: Settings | None = None, suite: Suite | None = None) -> bool`: creates deterministic, paired synthetic coding results through the production ORM/service layer and returns `False` when already seeded.
@@ -149,7 +149,7 @@
 
 ## Web
 
-### Pre-migration audit (apps/web/src, excluding *.test.*, *.spec.*)
+### Pre-migration audit (frontend/src, excluding *.test.*, *.spec.*)
 
 | Category | Count |
 |---|---|

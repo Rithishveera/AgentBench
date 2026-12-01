@@ -18,7 +18,7 @@
         "timestamp": 1794728076544
       }
     ],
-    "2.1 Create `apps/web/src/styles/tokens.css` with all CSS custom properties": [
+    "2.1 Create `frontend/src/styles/tokens.css` with all CSS custom properties": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -35,7 +35,7 @@
         "timestamp": 1794728089007
       }
     ],
-    "2.2 Update `apps/web/tailwind.config.ts` to extend theme with token references": [
+    "2.2 Update `frontend/tailwind.config.ts` to extend theme with token references": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -52,7 +52,7 @@
         "timestamp": 1794728099140
       }
     ],
-    "2.3 Create `apps/web/src/lib/fonts.ts` (Font_Module)": [
+    "2.3 Create `frontend/src/lib/fonts.ts` (Font_Module)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -69,7 +69,7 @@
         "timestamp": 1794728089100
       }
     ],
-    "2.4 Update `apps/web/src/app/globals.css` with design system base rules": [
+    "2.4 Update `frontend/src/app/globals.css` with design system base rules": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -86,7 +86,7 @@
         "timestamp": 1794728099217
       }
     ],
-    "2.5 Update `apps/web/src/app/layout.tsx` to apply font variables": [
+    "2.5 Update `frontend/src/app/layout.tsx` to apply font variables": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -103,7 +103,7 @@
         "timestamp": 1794728099404
       }
     ],
-    "3.1 Create `apps/web/src/components/ui/card.tsx` (PosterCard)": [
+    "3.1 Create `frontend/src/components/ui/card.tsx` (PosterCard)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -120,7 +120,7 @@
         "timestamp": 1794728114175
       }
     ],
-    "3.2 Create `apps/web/src/components/ui/stamp-badge.tsx` (StampBadge)": [
+    "3.2 Create `frontend/src/components/ui/stamp-badge.tsx` (StampBadge)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -137,7 +137,7 @@
         "timestamp": 1794728114526
       }
     ],
-    "3.3 Create `apps/web/src/components/ui/vinyl-spinner.tsx` (VinylSpinner)": [
+    "3.3 Create `frontend/src/components/ui/vinyl-spinner.tsx` (VinylSpinner)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -154,7 +154,7 @@
         "timestamp": 1794728115001
       }
     ],
-    "3.4 Create `apps/web/src/components/ui/halftone-divider.tsx` (HalftoneDivider)": [
+    "3.4 Create `frontend/src/components/ui/halftone-divider.tsx` (HalftoneDivider)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -171,7 +171,7 @@
         "timestamp": 1794728115503
       }
     ],
-    "3.5 Create `apps/web/src/components/ui/wordmark.tsx` (Wordmark)": [
+    "3.5 Create `frontend/src/components/ui/wordmark.tsx` (Wordmark)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -205,7 +205,7 @@
         "timestamp": 1794728116251
       }
     ],
-    "5.1 Update `apps/web/src/components/ui/button.tsx`": [
+    "5.1 Update `frontend/src/components/ui/button.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -222,7 +222,7 @@
         "timestamp": 1794728127526
       }
     ],
-    "5.2 Update `apps/web/src/components/ui/badge.tsx`": [
+    "5.2 Update `frontend/src/components/ui/badge.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -239,7 +239,7 @@
         "timestamp": 1794728127942
       }
     ],
-    "5.3 Update `apps/web/src/components/ui/input.tsx`": [
+    "5.3 Update `frontend/src/components/ui/input.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -256,7 +256,7 @@
         "timestamp": 1794728128402
       }
     ],
-    "5.4 Create `apps/web/src/components/ui/select.tsx`": [
+    "5.4 Create `frontend/src/components/ui/select.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -273,7 +273,7 @@
         "timestamp": 1794728128839
       }
     ],
-    "5.5 Create `apps/web/src/components/ui/table.tsx`": [
+    "5.5 Create `frontend/src/components/ui/table.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -290,7 +290,7 @@
         "timestamp": 1794728129098
       }
     ],
-    "5.6 Create `apps/web/src/components/ui/tabs.tsx`, `dialog.tsx`, and `tooltip.tsx`": [
+    "5.6 Create `frontend/src/components/ui/tabs.tsx`, `dialog.tsx`, and `tooltip.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -307,7 +307,7 @@
         "timestamp": 1794728129496
       }
     ],
-    "6. Add paper-grain overlay to `apps/web/src/app/layout.tsx`": [
+    "6. Add paper-grain overlay to `frontend/src/app/layout.tsx`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -341,7 +341,7 @@
         "timestamp": 1794728150882
       }
     ],
-    "8.1 Create `apps/web/src/styles/tokens.test.ts` with unit and property tests": [
+    "8.1 Create `frontend/src/styles/tokens.test.ts` with unit and property tests": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -358,7 +358,7 @@
         "timestamp": 1794728140480
       }
     ],
-    "9.1 Create `apps/web/scripts/check-tokens.mjs`": [
+    "9.1 Create `frontend/scripts/check-tokens.mjs`": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",
@@ -644,7 +644,7 @@
         "timestamp": 1794728116127
       }
     ],
-    "4. Create `apps/web/src/lib/status.ts` (Status_Module)": [
+    "4. Create `frontend/src/lib/status.ts` (Status_Module)": [
       {
         "executionId": "baf9fbeb-9bc9-430d-99e6-d75a69b0c85d",
         "chatSessionId": "sess_6061cf4d-09e1-47f0-ba48-f3572b7b99db",

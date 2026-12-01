@@ -13,13 +13,13 @@ The existing stack is Next.js 15 App Router, TypeScript strict mode, Tailwind CS
 ### Token flow
 
 ```
-apps/web/src/styles/tokens.css      ← single source of truth for all design values
+frontend/src/styles/tokens.css      ← single source of truth for all design values
         │
         ▼
-apps/web/tailwind.config.ts         ← theme.extend maps tokens to Tailwind utility names
+frontend/tailwind.config.ts         ← theme.extend maps tokens to Tailwind utility names
         │
         ▼
-apps/web/src/app/globals.css        ← @import tokens.css; Tailwind directives; base styles
+frontend/src/app/globals.css        ← @import tokens.css; Tailwind directives; base styles
         │
         ▼
 Component className strings         ← Tailwind utilities (bg-teal, text-paper, …)
@@ -30,10 +30,10 @@ shadcn-style primitives that need CSS-variable access (e.g. for focus rings appl
 ### Font flow
 
 ```
-apps/web/src/lib/fonts.ts           ← loads Bricolage Grotesque and Space Mono via next/font/google
+frontend/src/lib/fonts.ts           ← loads Bricolage Grotesque and Space Mono via next/font/google
         │
         ▼
-apps/web/src/app/layout.tsx         ← applies font CSS variables to <html> and <body>
+frontend/src/app/layout.tsx         ← applies font CSS variables to <html> and <body>
         │
         ▼
 globals.css base layer              ← font-family set on html, pre, code using CSS vars from fonts.ts
@@ -44,11 +44,11 @@ globals.css base layer              ← font-family set on html, pre, code using
 ### Guard and test flow
 
 ```
-apps/web/scripts/check-tokens.mjs  ← Node ESM guard script; exits non-zero on any violation
-apps/web/src/styles/tokens.test.ts ← Vitest unit test for WCAG contrast ratios
+frontend/scripts/check-tokens.mjs  ← Node ESM guard script; exits non-zero on any violation
+frontend/src/styles/tokens.test.ts ← Vitest unit test for WCAG contrast ratios
         │
         ▼ (after migration)
-apps/web/package.json "check" script ← added when PROGRESS.md shows zero violations
+frontend/package.json "check" script ← added when PROGRESS.md shows zero violations
 .github/workflows/check.yml         ← guard step added in the same PR that records zero count
 ```
 
@@ -59,7 +59,7 @@ apps/web/package.json "check" script ← added when PROGRESS.md shows zero viola
 ### File layout
 
 ```
-apps/web/src/
+frontend/src/
 ├── styles/
 │   ├── tokens.css               # Token_File — all custom properties
 │   └── tokens.test.ts           # Contrast_Test — Vitest
@@ -168,7 +168,7 @@ This approach means `bg-teal`, `text-paper`, `shadow-teal`, `text-display`, and 
 ### fonts.ts (Font_Module)
 
 ```typescript
-// apps/web/src/lib/fonts.ts
+// frontend/src/lib/fonts.ts
 import { Bricolage_Grotesque, Space_Mono } from "next/font/google";
 
 export const bricolage = Bricolage_Grotesque({
@@ -198,7 +198,7 @@ This keeps `font-family` declarations out of every other file, satisfying the gu
 A discriminated union represents each known status, with a fallback for unknown strings.
 
 ```typescript
-// apps/web/src/lib/status.ts
+// frontend/src/lib/status.ts
 import type { LucideIcon } from "lucide-react";
 
 export type RunStatus =
@@ -405,10 +405,10 @@ Using an inline SVG (rather than an external `.svg` file reference) avoids a net
 
 ### /styleguide route (dev-only)
 
-Located at `apps/web/src/app/styleguide/page.tsx`. Excluded from production builds via a build-time guard at the top of the file:
+Located at `frontend/src/app/styleguide/page.tsx`. Excluded from production builds via a build-time guard at the top of the file:
 
 ```typescript
-// apps/web/src/app/styleguide/page.tsx
+// frontend/src/app/styleguide/page.tsx
 if (process.env.NODE_ENV === "production") {
   notFound();  // next/navigation notFound() — returns 404
 }
@@ -483,7 +483,7 @@ The guard script is added to `package.json` and the GitHub Actions workflow **on
 # .github/workflows/check.yml — new step added in the same PR
 - name: Token guard
   run: npm run check-tokens
-  working-directory: apps/web
+  working-directory: frontend
 ```
 
 The step is placed after `typecheck` and before `test` in the workflow.

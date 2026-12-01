@@ -30,11 +30,11 @@ jobs:
             jq --sort-keys . > /tmp/leaderboard-before.json
           jq -e '.items | length == 4 and all(.[]; .is_demo == true)' \
             /tmp/leaderboard-before.json
-          docker compose -f docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
+          docker compose -f docker/docker-compose.demo.yml exec -T api python scripts/seed_demo_data.py
           curl --fail --silent --show-error \
             -H "X-API-Key: agentbench-demo-local" \
             http://127.0.0.1:8000/results/leaderboard |
             jq --sort-keys . > /tmp/leaderboard-after.json
           diff -u /tmp/leaderboard-before.json /tmp/leaderboard-after.json
       - if: always()
-        run: docker compose -f docker-compose.demo.yml down -v
+        run: docker compose -f docker/docker-compose.demo.yml down -v

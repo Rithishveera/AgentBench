@@ -3,7 +3,7 @@
 Each task is a directory under a suite's `tasks/` directory:
 
 ```text
-suites/coding/
+simulation/suites/coding/
   suite.yaml
   tasks/my-task/
     task.yaml

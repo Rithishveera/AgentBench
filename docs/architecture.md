@@ -20,15 +20,20 @@
 
 ## Repository layout
 
-- `apps/api/src/agentbench_api/core/` contains configuration, crypto, logging,
+- `backend/src/agentbench_api/core/` contains configuration, crypto, logging,
   and API dependencies; `db/` contains sessions, repositories, and ORM models.
-- `apps/api/src/agentbench_api/services/` groups execution, orchestration,
+- `backend/src/agentbench_api/services/` groups execution, orchestration,
   scoring, LLM/fault, and demo functionality by responsibility.
-- `apps/api/alembic.ini` and `apps/api/migrations/` own API schema migrations.
-  API tests are grouped under `apps/api/tests/` by domain.
-- `apps/web/src/app/` contains routes; `apps/web/src/components/` groups UI
+- `backend/alembic.ini` and `backend/migrations/` own API schema migrations.
+  API tests are grouped under `backend/tests/` by domain.
+- `frontend/src/app/` contains routes; `frontend/src/components/` groups UI
   components into layout, leaderboard, agents, benchmark, run, compare, and UI.
-- `agents/plain-coder/tools/` contains tools shipped with the example agent.
+- `simulation/agents/plain-coder/tools/` contains tools shipped with the
+  example agent.
+- `simulation/task-spec/` and `simulation/suites/` define and provide tasks.
+- `simulation/sandbox/` owns the validator image; `simulation/litellm/` owns
+  the gateway configuration and fault hook.
+- `docker/` owns Compose files, application images, nginx, and Postgres config.
 - `docs/design/web-design-system/` keeps the design-system migration records.
 
 ## Request and callback boundaries

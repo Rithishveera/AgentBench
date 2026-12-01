@@ -19,7 +19,7 @@ that database once as the configured Postgres owner before starting LiteLLM.
 With the required values in `.env`, run the isolated connectivity probe with:
 
 ```sh
-docker compose --profile network-check run --rm --build plain-coder-network-check
+docker compose -f docker/docker-compose.yml --profile network-check run --rm --build plain-coder-network-check
 ```
 
 The probe runs in the plain-coder image and must fail to connect to Postgres and

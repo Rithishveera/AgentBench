@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The AgentBench web application (`apps/web`) already ships with M11 (leaderboard, agents panel, new-benchmark wizard, benchmark status table) and M12 (run timeline inspector, verdict panel, diff view) built with default styling. This feature introduces a **vintage-American-poster design system** and migrates every existing page to it.
+The AgentBench web application (`frontend`) already ships with M11 (leaderboard, agents panel, new-benchmark wizard, benchmark status table) and M12 (run timeline inspector, verdict panel, diff view) built with default styling. This feature introduces a **vintage-American-poster design system** and migrates every existing page to it.
 
 The scope is **styling only**: tokens, shared components, and the markup needed to apply them. No behavior, routes, data-fetching logic, API calls, security headers/CSP, or test assertions change.
 
@@ -11,11 +11,11 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 ## Glossary
 
 - **Design_System**: The set of tokens, shared components, guard scripts, and contrast tests defined by this feature.
-- **Token_File**: `apps/web/src/styles/tokens.css` — the single source for every color, radius, shadow, and type-scale value as CSS custom properties.
-- **Font_Module**: `apps/web/src/lib/fonts.ts` — the single point of font loading via `next/font/google` for Bricolage Grotesque and Space Mono.
-- **Status_Module**: `apps/web/src/lib/status.ts` — the single source of truth mapping run-status strings to color token, icon, and label.
-- **Guard_Script**: A Node.js script (`apps/web/scripts/check-tokens.mjs`) that fails if any hex literal, `rgb()`/`hsl()` literal, Tailwind arbitrary-color class, `font-family` declaration, or CJK character appears outside Token_File and Font_Module.
-- **Contrast_Test**: An automated test (`apps/web/src/styles/tokens.test.ts`) that asserts WCAG contrast ratios for all specified token pairs.
+- **Token_File**: `frontend/src/styles/tokens.css` — the single source for every color, radius, shadow, and type-scale value as CSS custom properties.
+- **Font_Module**: `frontend/src/lib/fonts.ts` — the single point of font loading via `next/font/google` for Bricolage Grotesque and Space Mono.
+- **Status_Module**: `frontend/src/lib/status.ts` — the single source of truth mapping run-status strings to color token, icon, and label.
+- **Guard_Script**: A Node.js script (`frontend/scripts/check-tokens.mjs`) that fails if any hex literal, `rgb()`/`hsl()` literal, Tailwind arbitrary-color class, `font-family` declaration, or CJK character appears outside Token_File and Font_Module.
+- **Contrast_Test**: An automated test (`frontend/src/styles/tokens.test.ts`) that asserts WCAG contrast ratios for all specified token pairs.
 - **Styleguide_Route**: A Next.js route (`/styleguide`) included in development builds only, rendering palette, type scale, every restyled primitive, and every status state.
 - **PosterCard**: A shared card component with radius 28 px, 2 px tan outer border, and 1 px tan inner hairline 6 px inset.
 - **StampBadge**: A verdict badge styled as a rubber stamp (slight −3 deg rotation, double border, stamp-in animation on first render).
@@ -48,12 +48,12 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 2. THE Token_File SHALL map every token to both a Tailwind theme extension and a shadcn CSS variable alias so that Tailwind utility classes (e.g. `bg-teal`, `text-paper`) work without duplicating hex values.
 3. THE Token_File SHALL define derived tints exclusively by mixing the eight palette colors with Ink or Paper via CSS `color-mix()`, never introducing new hue values.
 4. THE Token_File SHALL define CSS custom properties for border-radius (`--radius-card: 28px`, `--radius-pill: 9999px`), shadow offsets (`--shadow-teal: 6px 6px 0 var(--color-teal)`, `--shadow-red: 6px 6px 0 var(--color-red)`), and a seven-step type scale (`--text-xs` through `--text-display`) where each step's value is a fixed pixel or rem size such that no two steps share the same computed size.
-5. THE Guard_Script SHALL exit with a non-zero code when any file under `apps/web/src` (excluding Token_File and Font_Module) contains a hex color literal, an `rgb()` or `hsl()` literal, a Tailwind arbitrary-color class of the form `bg-[#...]` or `text-[#...]`, or a `font-family` CSS declaration.
-6. THE Guard_Script SHALL exit with a non-zero code when any file under `apps/web/src` contains a CJK Unicode character (U+4E00–U+9FFF, U+3000–U+303F, U+FF00–U+FFEF).
+5. THE Guard_Script SHALL exit with a non-zero code when any file under `frontend/src` (excluding Token_File and Font_Module) contains a hex color literal, an `rgb()` or `hsl()` literal, a Tailwind arbitrary-color class of the form `bg-[#...]` or `text-[#...]`, or a `font-family` CSS declaration.
+6. THE Guard_Script SHALL exit with a non-zero code when any file under `frontend/src` contains a CJK Unicode character (U+4E00–U+9FFF, U+3000–U+303F, U+FF00–U+FFEF).
 7. THE Guard_Script SHALL exit with code 0 when no violations are present across all checks defined in criteria 5 and 6.
 8. FOR ALL token pairs listed in Requirement 2 (Contrast), THE Contrast_Test SHALL assert the computed contrast ratio meets or exceeds the minimum specified ratio.
 9. IF the Token_File is absent or defines fewer than the eight required palette custom properties at build time, THEN THE Guard_Script SHALL exit with a non-zero code and emit an error message indicating which properties are missing.
-10. WHEN the Guard_Script is invoked, THE Guard_Script SHALL complete execution and produce its exit code within 30 seconds regardless of the number of files scanned under `apps/web/src`.
+10. WHEN the Guard_Script is invoked, THE Guard_Script SHALL complete execution and produce its exit code within 30 seconds regardless of the number of files scanned under `frontend/src`.
 
 ---
 
@@ -87,7 +87,7 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 5. THE Design_System SHALL apply the following styles to `h1`, `h2`, `h3`, `h4`, `h5`, and `h6` elements: `text-transform: uppercase`, `font-weight: 800`, `font-stretch: 75%`, and `letter-spacing: -0.01em`.
 6. THE Design_System SHALL apply `font-variant-numeric: tabular-nums` to every `td` element and every element carrying the `data-metric` attribute that renders a numeric value.
 7. WHEN the production build is served, THE Font_Module SHALL emit zero network requests to `fonts.googleapis.com` or `fonts.gstatic.com` at runtime (all font files served from `'self'`).
-8. THE Guard_Script SHALL exit with a non-zero exit code and emit an error message identifying the offending file and line number WHEN any file under `apps/web/src` whose path does not match the Font_Module file pattern contains a `font-family` CSS declaration.
+8. THE Guard_Script SHALL exit with a non-zero exit code and emit an error message identifying the offending file and line number WHEN any file under `frontend/src` whose path does not match the Font_Module file pattern contains a `font-family` CSS declaration.
 
 ---
 
@@ -168,10 +168,10 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 
 #### Acceptance Criteria
 
-1. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of hardcoded hex color literals (strings matching the pattern `#[0-9a-fA-F]{3,8}`) found in all `.ts`, `.tsx`, `.css`, and `.scss` files under `apps/web/src`, excluding test files (`*.test.*`, `*.spec.*`).
-2. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of `rgb()` and `hsl()` color literals found in all `.ts`, `.tsx`, `.css`, and `.scss` files under `apps/web/src`, excluding test files.
-3. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of `font-family` declarations found in all `.ts`, `.tsx`, `.css`, and `.scss` files under `apps/web/src`, excluding Font_Module and test files.
-4. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of inline status-to-color mappings (direct assignments of a color value to a status string key outside Status_Module) found in all `.ts` and `.tsx` files under `apps/web/src`, excluding test files.
+1. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of hardcoded hex color literals (strings matching the pattern `#[0-9a-fA-F]{3,8}`) found in all `.ts`, `.tsx`, `.css`, and `.scss` files under `frontend/src`, excluding test files (`*.test.*`, `*.spec.*`).
+2. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of `rgb()` and `hsl()` color literals found in all `.ts`, `.tsx`, `.css`, and `.scss` files under `frontend/src`, excluding test files.
+3. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of `font-family` declarations found in all `.ts`, `.tsx`, `.css`, and `.scss` files under `frontend/src`, excluding Font_Module and test files.
+4. WHEN the pre-migration audit is run, THE PROGRESS_md SHALL record the count of inline status-to-color mappings (direct assignments of a color value to a status string key outside Status_Module) found in all `.ts` and `.tsx` files under `frontend/src`, excluding test files.
 5. WHEN migration is complete and the Guard_Script audit is run, THE PROGRESS_md SHALL document that the Guard_Script reports a count of 0 for each of the four categories recorded in criteria 1–4.
 
 ---
@@ -197,10 +197,10 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 
 #### Acceptance Criteria
 
-1. THE Guard_Script SHALL be added to the CI check pipeline (`apps/web/package.json` scripts) only after PROGRESS_md documents that the Guard_Script audit count is 0 for all four categories defined in Requirement 8.
+1. THE Guard_Script SHALL be added to the CI check pipeline (`frontend/package.json` scripts) only after PROGRESS_md documents that the Guard_Script audit count is 0 for all four categories defined in Requirement 8.
 2. WHEN the Guard_Script is active in CI and all source files comply, THE Guard_Script SHALL exit with code 0 and produce no output on stdout or stderr.
-3. WHEN the Guard_Script is active and a file under `apps/web/src` (outside Token_File and Font_Module) contains any hex color literal matching `#[0-9a-fA-F]{3,8}`, THE Guard_Script SHALL exit with a non-zero code.
-4. WHEN the Guard_Script is active and a file under `apps/web/src` contains any Unicode character in the CJK Unified Ideographs block (U+4E00–U+9FFF), THE Guard_Script SHALL exit with a non-zero code.
+3. WHEN the Guard_Script is active and a file under `frontend/src` (outside Token_File and Font_Module) contains any hex color literal matching `#[0-9a-fA-F]{3,8}`, THE Guard_Script SHALL exit with a non-zero code.
+4. WHEN the Guard_Script is active and a file under `frontend/src` contains any Unicode character in the CJK Unified Ideographs block (U+4E00–U+9FFF), THE Guard_Script SHALL exit with a non-zero code.
 
 ---
 
@@ -224,7 +224,7 @@ The scope is **styling only**: tokens, shared components, and the markup needed 
 
 #### Acceptance Criteria
 
-1. WHEN the design-system migration is applied, THE existing test suite (`apps/web/src/**/*.test.*`) SHALL pass with no changes to any test assertion logic; only CSS class name selectors that reference a class removed during migration MAY be updated to the replacement class name as specified in Requirement 9 criterion 6.
+1. WHEN the design-system migration is applied, THE existing test suite (`frontend/src/**/*.test.*`) SHALL pass with no changes to any test assertion logic; only CSS class name selectors that reference a class removed during migration MAY be updated to the replacement class name as specified in Requirement 9 criterion 6.
 2. WHERE a test file references a CSS class name that was removed during migration, THE test selector SHALL be updated to the replacement class name, and each such update SHALL be listed in PROGRESS_md per the format defined in Requirement 9 criterion 6.
-3. THE client-bundle security test (`apps/web/tests/client-bundle.test.mjs`) SHALL pass without any modification after the migration.
+3. THE client-bundle security test (`frontend/tests/client-bundle.test.mjs`) SHALL pass without any modification after the migration.
 4. WHEN the production build is generated, THE build output SHALL contain no changes to API route handlers, server-side data-fetching logic, or the structure of any response returned by a backend-for-frontend endpoint.
